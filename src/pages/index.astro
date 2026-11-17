@@ -1,22 +1,34 @@
 
 ---
+const platforms = [
+  { id: "spotify", name: "Spotify" },
+  { id: "youtube", name: "YouTube Music" },
+  { id: "tidal", name: "TIDAL" },
+  { id: "amazon", name: "Amazon Music" },
+  { id: "apple", name: "Apple Music" },
+  { id: "qobuz", name: "Qobuz" },
+];
+
 const playlists = [
   {
     name: "7x7",
-	url: "https://open.spotify.com/playlist/3ktAIEzdVVtni2HHNgOEeI",
     category: "LA SELEZIONE DELLA COMMUNITY",
     description: "Sette brani, sette proposte, una continua scoperta musicale.",
     image: "/images/7x7.jpg",
+    links: {
+      spotify: "https://open.spotify.com/playlist/3ktAIEzdVVtni2HHNgOEeI",
+    },
   },
   {
     name: "MUSICABBONA – LA PLAYLIST!",
-	url: "https://open.spotify.com/playlist/5rmYNfTYTIvu8Df6R3OPRn",
     category: "LA PLAYLIST DELLA COMMUNITY",
     description: "Il cuore di Musicabbona: musica da ascoltare, condividere e scoprire insieme.",
     image: "/images/LaPlaylist Scritta.jpg",
+    links: {
+      spotify: "https://open.spotify.com/playlist/5rmYNfTYTIvu8Df6R3OPRn",
+    },
   },
 ];
-
 const rubriche = [
   {
     name: "DERIVA",
@@ -58,8 +70,18 @@ const rubriche = [
         <a href="#enciclopedia">Enciclopedia</a>
       </nav>
 
-      <a class="header-cta" href="#playlist">ASCOLTA <span>↗</span></a>
-    </header>
+      <div class="platform-picker">
+  <label for="platform-select">ASCOLTA CON</label>
+  <select id="platform-select" aria-label="Scegli la piattaforma musicale">
+    <option value="spotify">Spotify</option>
+    <option value="youtube">YouTube Music</option>
+    <option value="tidal">TIDAL</option>
+    <option value="amazon">Amazon Music</option>
+    <option value="apple">Apple Music</option>
+    <option value="qobuz">Qobuz</option>
+  </select>
+</div>
+</header>
 
     <main>
       <section class="hero" id="about">
@@ -100,13 +122,13 @@ const rubriche = [
         <div class="playlist-grid">
           {playlists.map((playlist, index) => (
             <article class="playlist-card">
-             <a class="cover" href={playlist.url} target="_blank" rel="noopener noreferrer" aria-label={`Ascolta ${playlist.name} su Spotify`}>
+             <a class="cover" href={playlist.links.spotify} data-links={JSON.stringify(playlist.links)} target="_blank" rel="noopener noreferrer" aria-label={`Ascolta ${playlist.name} su Spotify`}>
   			<img src={playlist.image} alt={`Copertina ${playlist.name}`} />
   			<span class="card-number">0{index + 1}</span>
   			<span class="cover-arrow">↗</span>
 		</a>
               <p class="card-category">{playlist.category}</p>
-              <h3><a href={playlist.url} target="_blank" rel="noopener noreferrer">{playlist.name}</a></h3>
+              <h3><a href={playlist.links.spotify} data-links={JSON.stringify(playlist.links)} target="_blank" rel="noopener noreferrer">{playlist.name}</a></h3>
               <p class="card-description">{playlist.description}</p>
             </article>
           ))}
@@ -178,6 +200,57 @@ const rubriche = [
       <p>INDIPENDENTI PER NATURA. LIBERI PER MUSICA.</p>
       <small>© 2026 MUSICABBONA — TUTTI I DIRITTI RISERVATI</small>
     </footer>
+
+<script>
+  const selector = document.querySelector("#platform-select");
+  const storageKey = "musicabbona-platform";
+
+  if (selector) {
+    const savedPlatform = localStorage.getItem(storageKey);
+
+    if (savedPlatform && [...selector.options].some(option => option.value === savedPlatform)) {
+      selector.value = savedPlatform;
+    }
+
+    function updatePlaylistLinks() {
+      const platform = selector.value;
+      const platformName = selector.options[selector.selectedIndex].text;
+
+      document.querySelectorAll("a[data-links]").forEach(link => {
+        const links = JSON.parse(link.dataset.links || "{}");
+        const url = links[platform];
+
+        if (url) {
+          link.href = url;
+          link.removeAttribute("aria-disabled");
+          link.classList.remove("platform-unavailable");
+          link.title = "Ascolta su " + platformName;
+        } else {
+          link.href = "#";
+          link.setAttribute("aria-disabled", "true");
+          link.classList.add("platform-unavailable");
+          link.title = "Playlist non ancora disponibile su " + platformName;
+        }
+
+        if (!link.dataset.guardAdded) {
+          link.addEventListener("click", event => {
+            if (link.getAttribute("aria-disabled") === "true") {
+              event.preventDefault();
+              alert("Questa playlist non è ancora disponibile su " + platformName + ".");
+            }
+          });
+          link.dataset.guardAdded = "true";
+        }
+      });
+
+      localStorage.setItem(storageKey, platform);
+    }
+
+    selector.addEventListener("change", updatePlaylistLinks);
+    updatePlaylistLinks();
+  }
+</script>
+
   </body>
 </html>
 
@@ -552,4 +625,51 @@ const rubriche = [
       text-align: center;
     }
   }
+
+.platform-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.platform-picker label {
+  color: #999;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.platform-picker select {
+  appearance: none;
+  background: #1b1b1b;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 30px;
+  padding: 11px 15px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.platform-picker select:focus {
+  outline: 1px solid #e53935;
+  border-color: #e53935;
+}
+
+.platform-unavailable {
+  cursor: not-allowed;
+}
+
+@media (max-width: 750px) {
+  .platform-picker label {
+    display: none;
+  }
+
+  .platform-picker select {
+    max-width: 145px;
+    padding: 10px;
+    font-size: 11px;
+  }
+}
+
 </style>
