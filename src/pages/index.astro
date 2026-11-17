@@ -236,7 +236,8 @@ const rubriche = [
           link.addEventListener("click", event => {
             if (link.getAttribute("aria-disabled") === "true") {
               event.preventDefault();
-              alert("Questa playlist non è ancora disponibile su " + platformName + ".");
+              const currentPlatformName = selector.options[selector.selectedIndex].text;
+alert("Questa playlist non è ancora disponibile su " + currentPlatformName + ".");
             }
           });
           link.dataset.guardAdded = "true";
