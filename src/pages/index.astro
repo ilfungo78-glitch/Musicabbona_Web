@@ -1,0 +1,554 @@
+
+---
+const playlists = [
+  {
+    name: "7x7",
+	url: "https://open.spotify.com/playlist/3ktAIEzdVVtni2HHNgOEeI",
+    category: "LA SELEZIONE DELLA COMMUNITY",
+    description: "Sette brani, sette proposte, una continua scoperta musicale.",
+    image: "/images/7x7.jpg",
+  },
+  {
+    name: "MUSICABBONA – LA PLAYLIST!",
+	url: "https://open.spotify.com/playlist/5rmYNfTYTIvu8Df6R3OPRn",
+    category: "LA PLAYLIST DELLA COMMUNITY",
+    description: "Il cuore di Musicabbona: musica da ascoltare, condividere e scoprire insieme.",
+    image: "/images/LaPlaylist Scritta.jpg",
+  },
+];
+
+const rubriche = [
+  {
+    name: "DERIVA",
+    category: "SUONI FUORI ROTTA",
+    description: "Metal, punk, hardcore, industrial, noise e territori estremi.",
+    image: "/images/Deriva scritta.jpg",
+  },
+  {
+    name: "MALEDETTA DOMENICA",
+    category: "IL LATO IMPREVISTO DELLA MUSICA",
+    description: "Una colonna sonora per giornate senza etichette.",
+    image: "/images/Maledetta Domenica.jpg",
+  },
+];
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content="Musicabbona: un progetto musicale indipendente. Playlist, rubriche, persone e percorsi musicali fuori dagli schemi." />
+    <title>Musicabbona — Musica senza confini</title>
+  </head>
+
+  <body>
+    <header class="header">
+      <a class="brand" href="/">
+  <img src="/images/Logo.jpg" alt="Musicabbona" />
+</a>
+
+      <nav>
+        <a href="/">Home</a>
+        <a href="#playlist">Playlist</a>
+        <a href="#rubriche">Rubriche</a>
+        <a href="#playlist-vive">Playlist Vive</a>
+        <a href="#community">Community</a>
+        <a href="#enciclopedia">Enciclopedia</a>
+      </nav>
+
+      <a class="header-cta" href="#playlist">ASCOLTA <span>↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> PROGETTO MUSICALE INDIPENDENTE</p>
+          <h1>LA MUSICA<br />NON HA <em>CONFINI.</em></h1>
+          <p class="intro">
+            Playlist, persone e percorsi musicali fuori dagli schemi.
+            Un luogo indipendente dove scoprire, condividere e ascoltare
+            musica senza pregiudizi.
+          </p>
+          <a class="primary-button" href="#playlist">SCOPRI LE PLAYLIST <span>↘</span></a>
+        </div>
+
+        <div class="hero-art">
+          <div class="art-label">INDEPENDENT MUSIC / EST. MUSICABBONA</div>
+          <div class="record">
+            <div class="record-center"><span>M</span></div>
+          </div>
+          <div class="art-caption">ASCOLTA. SCOPRI. CONDIVIDI.</div>
+        </div>
+
+        <div class="hero-index">01 / 04</div>
+      </section>
+
+      <section class="playlist-section" id="playlist">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> IL CUORE DI MUSICABBONA</p>
+            <h2>LE PLAYLIST <em>PRINCIPALI.</em></h2>
+          </div>
+          <p>
+            Due progetti, una comunità.<br />
+            La musica scelta e condivisa insieme.
+          </p>
+        </div>
+
+        <div class="playlist-grid">
+          {playlists.map((playlist, index) => (
+            <article class="playlist-card">
+             <a class="cover" href={playlist.url} target="_blank" rel="noopener noreferrer" aria-label={`Ascolta ${playlist.name} su Spotify`}>
+  			<img src={playlist.image} alt={`Copertina ${playlist.name}`} />
+  			<span class="card-number">0{index + 1}</span>
+  			<span class="cover-arrow">↗</span>
+		</a>
+              <p class="card-category">{playlist.category}</p>
+              <h3><a href={playlist.url} target="_blank" rel="noopener noreferrer">{playlist.name}</a></h3>
+              <p class="card-description">{playlist.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="rubriche-section" id="rubriche">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> ESPLORA ALTRI UNIVERSI</p>
+            <h2>LE <em>RUBRICHE.</em></h2>
+          </div>
+          <p>
+            Percorsi musicali indipendenti,<br />
+            ognuno con la propria identità.
+          </p>
+        </div>
+
+        <div class="playlist-grid">
+          {rubriche.map((rubrica, index) => (
+            <article class="playlist-card">
+              <div class="cover">
+                <img src={rubrica.image} alt={`Copertina ${rubrica.name}`} />
+                <span class="card-number">0{index + 1}</span>
+                <span class="cover-arrow">↗</span>
+              </div>
+              <p class="card-category">{rubrica.category}</p>
+              <h3>{rubrica.name}</h3>
+              <p class="card-description">{rubrica.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="living-playlists" id="playlist-vive">
+        <p class="eyebrow"><span></span> SELEZIONE IN CONTINUA EVOLUZIONE</p>
+        <h2>PLAYLIST <em>VIVE.</em></h2>
+        <p>
+          Piccole selezioni musicali in continuo movimento.
+          Generi, temi, luoghi e periodi: circa venti brani scelti
+          da archivi più ampi e aggiornati nel tempo.
+        </p>
+        <span class="coming-soon">IN ARRIVO</span>
+      </section>
+
+      <section class="community" id="community">
+        <p class="eyebrow"><span></span> NON SOLO ASCOLTO</p>
+        <h2>LA MUSICA È<br /><em>CONDIVISIONE.</em></h2>
+        <p>
+          Una comunità di ascoltatori, appassionati e curiosi.
+          Perché la musica cresce quando passa da una persona all'altra.
+        </p>
+      </section>
+
+      <section class="encyclopedia" id="enciclopedia">
+        <p class="eyebrow"><span></span> CULTURA MUSICALE</p>
+        <h2>DIETRO OGNI DISCO<br />C'È UNA <em>STORIA.</em></h2>
+        <p>
+          Artisti, album, etichette e percorsi da esplorare.
+          Un'enciclopedia musicale in continua evoluzione.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="/">
+  <img src="/images/Logo.jpg" alt="Musicabbona" />
+</a>
+      <p>INDIPENDENTI PER NATURA. LIBERI PER MUSICA.</p>
+      <small>© 2026 MUSICABBONA — TUTTI I DIRITTI RISERVATI</small>
+    </footer>
+  </body>
+</html>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :global(*) { box-sizing: border-box; }
+  :global(html) { scroll-behavior: smooth; }
+
+  :global(body) {
+    margin: 0;
+    background: #111;
+    color: #f3f0e9;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .header {
+    min-height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid #292929;
+  }
+
+  .brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand img {
+  display: block;
+  width: 190px;
+  height: auto;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+  nav {
+    display: flex;
+    gap: 22px;
+    color: #aaa;
+    font-size: 11px;
+  }
+
+  nav a:hover { color: #fff; }
+
+  .header-cta {
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #555;
+    padding: 12px 17px;
+    white-space: nowrap;
+  }
+
+  .header-cta span {
+    color: #ed3434;
+    margin-left: 10px;
+  }
+
+  .hero {
+    min-height: 600px;
+    padding: 85px 10% 65px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    position: relative;
+    gap: 40px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+    font-weight: 700;
+  }
+
+  .eyebrow span {
+    display: inline-block;
+    width: 20px;
+    height: 3px;
+    background: #ed3434;
+    margin-right: 9px;
+    vertical-align: middle;
+  }
+
+  h1, h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -4px;
+    line-height: .94;
+  }
+
+  h1 {
+    font-size: clamp(48px, 6.5vw, 88px);
+    margin: 32px 0 25px;
+  }
+
+  h1 em, h2 em {
+    color: #ed3434;
+    font-style: normal;
+  }
+
+  .intro {
+    max-width: 440px;
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .primary-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 17px 22px;
+    background: #ed3434;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .primary-button span { margin-left: 28px; }
+
+  .hero-art {
+    min-height: 370px;
+    background: #191919;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #303030;
+  }
+
+  .art-label, .art-caption {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #888;
+    position: absolute;
+  }
+
+  .art-label { top: 22px; left: 22px; }
+  .art-caption { bottom: 22px; }
+
+  .record {
+    width: min(270px, 75%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, #191919 0px, #191919 3px, #252525 4px, #111 5px);
+    box-shadow: 0 15px 45px #000;
+    display: grid;
+    place-items: center;
+  }
+
+  .record-center {
+    width: 30%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ed3434;
+    display: grid;
+    place-items: center;
+    color: white;
+    font: 700 30px 'Space Grotesk';
+  }
+
+  .hero-index {
+    position: absolute;
+    bottom: 25px;
+    right: 7%;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .playlist-section, .rubriche-section {
+    padding: 90px 10%;
+    background: #181818;
+  }
+
+  .rubriche-section {
+    background: #111;
+    border-top: 1px solid #292929;
+  }
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 40px;
+    gap: 25px;
+  }
+
+  h2 {
+    font-size: clamp(38px, 5vw, 60px);
+    margin: 22px 0 0;
+  }
+
+  .section-heading > p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+
+  .playlist-card { min-width: 0; }
+
+  .cover {
+    position: relative;
+    aspect-ratio: 1;
+    background: #252525;
+    overflow: hidden;
+  }
+
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+  }
+
+  .playlist-card:hover .cover img { transform: scale(1.035); }
+
+  .card-number {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: #111;
+    padding: 8px 11px;
+    font-size: 10px;
+  }
+
+  .cover-arrow {
+    position: absolute;
+    bottom: 13px;
+    right: 13px;
+    background: #ed3434;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+  }
+
+  .card-category {
+    font-size: 9px;
+    color: #ed3434;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-top: 22px;
+  }
+
+  h3 {
+    font: 700 26px 'Space Grotesk';
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .card-description {
+    font-size: 12px;
+    color: #999;
+    line-height: 1.7;
+  }
+
+  .living-playlists {
+    padding: 100px 15%;
+    text-align: center;
+    background: #191919;
+  }
+
+  .living-playlists h2 {
+    font-size: clamp(43px, 6vw, 70px);
+  }
+
+  .living-playlists > p:not(.eyebrow) {
+    color: #999;
+    max-width: 580px;
+    margin: 25px auto;
+    line-height: 1.8;
+    font-size: 14px;
+  }
+
+  .coming-soon {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border: 1px solid #ed3434;
+    color: #ed3434;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .community, .encyclopedia {
+    padding: 100px 15%;
+    text-align: center;
+  }
+
+  .community h2, .encyclopedia h2 {
+    font-size: clamp(43px, 6vw, 70px);
+  }
+
+  .community > p:last-child, .encyclopedia > p:last-child {
+    color: #999;
+    max-width: 550px;
+    margin: 25px auto 0;
+    line-height: 1.8;
+    font-size: 14px;
+  }
+
+  .encyclopedia { background: #191919; }
+
+  footer {
+    border-top: 1px solid #333;
+    padding: 45px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  footer p, footer small {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #888;
+  }
+
+  @media (max-width: 1050px) {
+    nav { gap: 12px; font-size: 10px; }
+    .header { padding: 0 4%; }
+  }
+
+  @media (max-width: 750px) {
+    .header {
+      padding: 0 5%;
+      height: 70px;
+    }
+
+    nav { display: none; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 65px 7%;
+    }
+
+    .hero-art { min-height: 300px; }
+
+    .playlist-section, .rubriche-section {
+      padding: 65px 7%;
+    }
+
+    .section-heading { display: block; }
+
+    .playlist-grid {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .living-playlists, .community, .encyclopedia {
+      padding: 75px 8%;
+    }
+
+    footer {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
