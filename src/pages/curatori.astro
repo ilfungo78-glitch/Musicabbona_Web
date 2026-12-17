@@ -1,0 +1,697 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCuratoriECollettive } from '../utils/archivio.js';
+
+const { tutti, membri, collaboratori, collettive, extra } = getCuratoriECollettive();
+
+const cmpAlfabetico = (a, b) =>
+	String(a.nome || '').localeCompare(String(b.nome || ''), 'it', { sensitivity: 'base' });
+
+const schedeCollettive = collettive
+	.map((p, i) => ({
+		nome: p.title || `Collettiva ${i + 1}`,
+		ruolo: 'collettive',
+		etichetta: 'COLLETTIVA',
+		playlists: [p],
+	}))
+	.sort(cmpAlfabetico);
+
+const schedeGriglia = [
+	...[...tutti].sort(cmpAlfabetico),
+	...schedeCollettive,
+	...[...extra].sort(cmpAlfabetico),
+];
+
+function serializePlaylist(pl) {
+	return {
+		id: pl.id,
+		title: pl.title,
+		copertina: pl.copertina,
+		descrizione: pl.descrizione,
+		data: pl.displayYear === '2018-2024' ? '2018–2024' : pl.displayYear,
+		curatoreTag: pl.curatoreTag || pl.curatore || 'Musicabbona',
+		curatoreRuolo: pl.curatoreRuolo || 'collaboratori',
+		curatoreBadge: pl.curatoreBadge || 'COLLABORATORE',
+		categoriaLabel:
+			pl.curatoreRuolo === 'membri'
+				? '7×7 · Membri'
+				: pl.curatoreRuolo === 'collaboratori'
+					? '7×7 · Collaboratori'
+					: pl.curatoreRuolo === 'collettive'
+						? 'Playlist Collettiva'
+						: 'Extra',
+		generi: pl.generi || [],
+		brani: pl.brani || [],
+		urls: pl.urls,
+	};
+}
+
+const curatoriPayload = Object.fromEntries(
+	schedeGriglia.map((item) => [
+		item.nome,
+		{
+			nome: item.nome,
+			ruolo: item.ruolo,
+			etichetta: item.etichetta,
+			playlists: (item.playlists || []).map(serializePlaylist),
+		},
+	])
+);
+---
+
+<Layout
+	title="Curatori | Musicabbona"
+	description="Membri, collaboratori, playlist collettive ed extra di Musicabbona."
+>
+	<section class="curatori-page">
+		<div class="container">
+			<div class="top-row">
+				<a href="/archivio" class="back-link">← Torna all'Archivio</a>
+			</div>
+
+			<div class="curatori-header">
+				<div>
+					<div class="eyebrow">CHI SELEZIONA LA MUSICA</div>
+					<h1>CURATORI.</h1>
+					<p class="intro">
+						Elenco in ordine alfabetico: filtra tra membri, collaboratori, playlist
+						collettive ed extra, oppure clicca su una voce per vedere le playlist
+						associate.
+					</p>
+				</div>
+
+				<div class="curatori-filter-right">
+					<label for="curatori-role-select" class="sr-only">Filtra curatori</label>
+					<select id="curatori-role-select" class="curatori-select" aria-label="Filtra curatori">
+						<option value="tutti">Tutti ({tutti.length})</option>
+						<option value="membri">Membri ({membri.length})</option>
+						<option value="collaboratori">Collaboratori ({collaboratori.length})</option>
+						<option value="collettive">Collettive ({collettive.length})</option>
+						<option value="extra">Extra ({extra.length})</option>
+					</select>
+				</div>
+			</div>
+
+			<div id="curatori-grid" class="curatori-grid">
+				{schedeGriglia.map((item) => (
+					<button
+						type="button"
+						class="curatore-card js-curatore-card"
+						data-ruolo={item.ruolo}
+						data-curatore-nome={item.nome}
+					>
+						<div class="curatore-top">
+							<span
+								class:list={[
+									'curatore-role',
+									{
+										'is-collab': item.ruolo === 'collaboratori',
+										'is-collettiva': item.ruolo === 'collettive',
+										'is-extra': item.ruolo === 'extra',
+									},
+								]}
+							>
+								{item.etichetta}
+							</span>
+							{item.ruolo !== 'collettive' && (
+								<span class="curatore-count">
+									{item.playlists.length === 1
+										? '1 playlist'
+										: `${item.playlists.length} playlist`}
+								</span>
+							)}
+						</div>
+						<h2>{item.nome}</h2>
+						<span class="curatore-cta">Vedi le playlist →</span>
+					</button>
+				))}
+			</div>
+
+			<div id="curatore-detail" class="curatore-detail" hidden>
+				<div class="detail-head">
+					<div>
+						<span id="detail-role" class="curatore-role">CURATORE</span>
+						<h2 id="detail-title"></h2>
+					</div>
+					<button type="button" id="detail-close" class="detail-close-btn">Chiudi ✕</button>
+				</div>
+				<div id="detail-playlists" class="detail-playlists-grid"></div>
+			</div>
+		</div>
+	</section>
+
+	<script id="curatori-data" type="application/json" set:html={JSON.stringify(curatoriPayload)} />
+
+	<script is:inline>
+		(function () {
+			function initCuratoriPage() {
+				const select = document.getElementById('curatori-role-select');
+				const grid = document.getElementById('curatori-grid');
+				const detail = document.getElementById('curatore-detail');
+				const detailTitle = document.getElementById('detail-title');
+				const detailRole = document.getElementById('detail-role');
+				const detailList = document.getElementById('detail-playlists');
+				const detailClose = document.getElementById('detail-close');
+				if (!select || !grid) return;
+
+				const cards = Array.from(grid.querySelectorAll('.js-curatore-card'));
+				let curatoriMap = {};
+
+				try {
+					const elC = document.getElementById('curatori-data');
+					if (elC) curatoriMap = JSON.parse(elC.textContent || '{}');
+				} catch (e) {}
+
+				function applyFilter(closeDetail = true) {
+					const val = select.value || 'tutti';
+					cards.forEach((card) => {
+						const ruolo = card.dataset.ruolo;
+						let visible = false;
+						if (val === 'tutti') {
+							visible = ruolo === 'membri' || ruolo === 'collaboratori';
+						} else {
+							visible = ruolo === val;
+						}
+						card.hidden = !visible;
+					});
+					if (closeDetail && detail) detail.hidden = true;
+				}
+
+				function showCuratorePlaylists(nome) {
+					const data = curatoriMap[nome];
+					if (!data || !detail || !detailList || !detailTitle) return;
+
+					detailTitle.textContent =
+						data.etichetta === 'COLLETTIVA'
+							? data.nome
+							: `Playlist di ${data.nome} (${data.playlists.length})`;
+
+					if (detailRole) {
+						detailRole.textContent = data.etichetta;
+						detailRole.className =
+							'curatore-role' +
+							(data.etichetta === 'COLLABORATORE' ? ' is-collab' : '') +
+							(data.etichetta === 'COLLETTIVA' ? ' is-collettiva' : '') +
+							(data.etichetta === 'EXTRA' ? ' is-extra' : '');
+					}
+
+					detailList.innerHTML = '';
+					data.playlists.forEach((pl, idx) => {
+						const art = document.createElement('article');
+						art.className = 'pl-mini-card';
+
+						const coverLink = document.createElement('a');
+						coverLink.href = pl.urls?.spotify || '#';
+						coverLink.className = 'pl-mini-cover js-playlist-link';
+						coverLink.dataset.playlistTitle = pl.title || '';
+						coverLink.dataset.urlSpotify = pl.urls?.spotify || '';
+						coverLink.dataset.urlYoutube = pl.urls?.youtube || '';
+						coverLink.dataset.urlAmazon = pl.urls?.amazon || '';
+						coverLink.dataset.urlTidal = pl.urls?.tidal || '';
+						coverLink.dataset.urlQobuz = pl.urls?.qobuz || '';
+
+						if (pl.copertina) {
+							const img = document.createElement('img');
+							img.src = pl.copertina;
+							img.alt = pl.title || '';
+							img.loading = 'lazy';
+							coverLink.appendChild(img);
+						}
+
+						const body = document.createElement('div');
+						body.className = 'pl-mini-body';
+
+						const tagRow = document.createElement('div');
+						tagRow.className = 'pl-tag-row';
+
+						const tagLabel = pl.curatoreTag || data.nome;
+						const ruolo = pl.curatoreRuolo || 'collaboratori';
+						const tagLink = document.createElement('a');
+						tagLink.href =
+							ruolo === 'collettive'
+								? '/curatori?ruolo=collettive'
+								: `/curatori?curatore=${encodeURIComponent(tagLabel)}`;
+						tagLink.className =
+							'pl-curatore-tag' +
+							(ruolo === 'collaboratori' ? ' is-collab' : '') +
+							(ruolo === 'collettive' ? ' is-collettiva' : '') +
+							(ruolo === 'extra' ? ' is-extra' : '');
+						tagLink.textContent = tagLabel;
+						tagLink.title =
+							ruolo === 'collettive'
+								? 'Vai alle playlist collettive'
+								: `Apri la scheda di ${tagLabel}`;
+						tagRow.appendChild(tagLink);
+
+						const meta = document.createElement('div');
+						meta.className = 'pl-mini-year';
+						const countBrani = Array.isArray(pl.brani) ? pl.brani.length : 0;
+						meta.textContent = [pl.data, countBrani > 0 ? `${countBrani} brani` : '']
+							.filter(Boolean)
+							.join(' · ');
+
+						const h3 = document.createElement('h3');
+						const titleLink = document.createElement('a');
+						titleLink.href = pl.urls?.spotify || '#';
+						titleLink.className = 'js-playlist-link';
+						titleLink.dataset.playlistTitle = pl.title || '';
+						titleLink.dataset.urlSpotify = pl.urls?.spotify || '';
+						titleLink.dataset.urlYoutube = pl.urls?.youtube || '';
+						titleLink.dataset.urlAmazon = pl.urls?.amazon || '';
+						titleLink.dataset.urlTidal = pl.urls?.tidal || '';
+						titleLink.dataset.urlQobuz = pl.urls?.qobuz || '';
+						titleLink.textContent = pl.title || '';
+						h3.appendChild(titleLink);
+
+						const prevBtn = document.createElement('button');
+						prevBtn.type = 'button';
+						prevBtn.className = 'btn-mini-preview';
+						prevBtn.textContent = `Brani & Artisti (${countBrani})`;
+						prevBtn.addEventListener('click', () => {
+							if (window.musicabbonaOpenPreview) {
+								window.musicabbonaOpenPreview(
+									curatoriMap[nome]?.playlists[idx] || pl
+								);
+							}
+						});
+
+						body.appendChild(tagRow);
+						body.appendChild(meta);
+						body.appendChild(h3);
+						body.appendChild(prevBtn);
+						art.appendChild(coverLink);
+						art.appendChild(body);
+						detailList.appendChild(art);
+					});
+
+					detail.hidden = false;
+					detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+				}
+
+				grid.addEventListener('click', (e) => {
+					const card = e.target.closest('.js-curatore-card');
+					if (!card) return;
+					showCuratorePlaylists(card.dataset.curatoreNome || '');
+				});
+
+				if (detailClose && detail) {
+					detailClose.addEventListener('click', () => {
+						detail.hidden = true;
+					});
+				}
+
+				select.addEventListener('change', () => applyFilter(true));
+				applyFilter(true);
+
+				const params = new URLSearchParams(window.location.search);
+				const curatoreParam = (params.get('curatore') || '').trim();
+				const ruoloParam = (params.get('ruolo') || '').trim().toLowerCase();
+
+				if (curatoreParam) {
+					const matchedKey = Object.keys(curatoriMap).find(
+						(k) => k.toLowerCase() === curatoreParam.toLowerCase()
+					);
+					if (matchedKey) {
+						const targetRuolo = curatoriMap[matchedKey].ruolo;
+						if (
+							targetRuolo === 'membri' ||
+							targetRuolo === 'collaboratori' ||
+							targetRuolo === 'collettive' ||
+							targetRuolo === 'extra'
+						) {
+							select.value = targetRuolo;
+							applyFilter(false);
+						}
+						showCuratorePlaylists(matchedKey);
+					}
+				} else if (
+					ruoloParam === 'collettive' ||
+					ruoloParam === 'membri' ||
+					ruoloParam === 'collaboratori' ||
+					ruoloParam === 'extra'
+				) {
+					select.value = ruoloParam;
+					applyFilter(true);
+				}
+			}
+
+			document.addEventListener('astro:page-load', initCuratoriPage);
+			initCuratoriPage();
+		})();
+	</script>
+</Layout>
+
+<style>
+	.curatori-page {
+		padding: 3rem 0 5rem;
+	}
+
+	.top-row {
+		margin-bottom: 1.5rem;
+	}
+
+	.back-link {
+		color: var(--red);
+		font-size: 0.88rem;
+		font-weight: 700;
+	}
+
+	.back-link:hover {
+		text-decoration: underline;
+	}
+
+	.curatori-header {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5rem;
+		flex-wrap: wrap;
+		margin-bottom: 2.25rem;
+	}
+
+	.eyebrow {
+		color: var(--red);
+		font-size: 0.78rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+	}
+
+	h1 {
+		margin: 0.5rem 0 0.85rem;
+		font-size: clamp(2.4rem, 5.5vw, 4rem);
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		line-height: 1;
+	}
+
+	.intro {
+		max-width: 600px;
+		color: var(--text-muted);
+		line-height: 1.65;
+	}
+
+	.curatori-filter-right {
+		margin-left: auto;
+	}
+
+	.curatori-select {
+		padding: 0.7rem 1rem;
+		min-width: 220px;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		background: var(--bg-card);
+		color: var(--text);
+		font-family: inherit;
+		font-size: 0.9rem;
+		font-weight: 600;
+		cursor: pointer;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.curatori-select:hover,
+	.curatori-select:focus {
+		border-color: var(--red);
+		outline: none;
+	}
+
+	.curatori-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+		gap: 1.1rem;
+		align-items: stretch;
+	}
+
+	.curatore-card {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		text-align: left;
+		background: var(--bg-card);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		padding: 1.15rem 1.25rem;
+		font-family: inherit;
+		color: var(--text);
+		cursor: pointer;
+		box-shadow: var(--shadow-sm);
+		transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+	}
+
+	.curatore-card[hidden] {
+		display: none !important;
+	}
+
+	.curatore-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-md);
+		border-color: var(--red);
+	}
+
+	.curatore-top {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin-bottom: 0.55rem;
+	}
+
+	.curatore-role {
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		padding: 0.2rem 0.55rem;
+		border-radius: 999px;
+		background: var(--red-soft);
+		color: var(--red);
+	}
+
+	.curatore-role.is-collab {
+		background: var(--bg-soft);
+		color: var(--text);
+		border: 1px solid var(--border);
+	}
+
+	.curatore-role.is-collettiva {
+		background: #171414;
+		color: #ffffff;
+	}
+
+	.curatore-role.is-extra {
+		background: #fff4e5;
+		color: #9a4a00;
+		border: 1px solid rgba(154, 74, 0, 0.25);
+	}
+
+	.curatore-count {
+		font-size: 0.78rem;
+		font-weight: 600;
+		color: var(--text-muted);
+	}
+
+	.curatore-card h2 {
+		font-size: 1.12rem;
+		font-weight: 800;
+		margin-bottom: 0.6rem;
+	}
+
+	.curatore-cta {
+		margin-top: auto;
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--red);
+	}
+
+	.curatore-detail {
+		margin-top: 2.5rem;
+		padding: 1.5rem;
+		background: var(--bg-soft);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+	}
+
+	.curatore-detail[hidden] {
+		display: none !important;
+	}
+
+	.detail-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.35rem;
+	}
+
+	.detail-head h2 {
+		font-size: 1.45rem;
+		font-weight: 800;
+		margin-top: 0.3rem;
+	}
+
+	.detail-close-btn {
+		padding: 0.45rem 0.85rem;
+		border-radius: 8px;
+		border: 1px solid var(--border);
+		background: var(--bg-card);
+		color: var(--text);
+		font-family: inherit;
+		font-size: 0.82rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.detail-close-btn:hover {
+		border-color: var(--red);
+		color: var(--red);
+	}
+
+	.detail-playlists-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(220px, 270px));
+		gap: 1.25rem;
+		align-items: stretch;
+	}
+
+	@media (min-width: 1200px) {
+		.detail-playlists-grid {
+			grid-template-columns: repeat(4, minmax(0, 270px));
+		}
+	}
+
+	.pl-mini-card {
+		background: var(--bg-card);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: 270px;
+		height: 100%;
+		box-shadow: var(--shadow-sm);
+		transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+	}
+
+	.pl-mini-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-md);
+		border-color: rgba(217, 30, 42, 0.45);
+	}
+
+	.pl-mini-cover {
+		display: block;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.pl-mini-cover img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		background: var(--bg-soft);
+	}
+
+	.pl-mini-body {
+		padding: 1rem;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
+
+	.pl-tag-row {
+		margin-bottom: 0.45rem;
+	}
+
+	.pl-curatore-tag {
+		display: inline-block;
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.05em;
+		padding: 0.18rem 0.55rem;
+		border-radius: 999px;
+		background: var(--red-soft);
+		color: var(--red);
+		text-decoration: none;
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		transition: transform 0.15s ease, opacity 0.15s ease;
+	}
+
+	.pl-curatore-tag:hover {
+		transform: translateY(-1px);
+		opacity: 0.9;
+		text-decoration: underline;
+	}
+
+	.pl-curatore-tag.is-collab {
+		background: var(--bg-soft);
+		color: var(--text);
+		border: 1px solid var(--border);
+	}
+
+	.pl-curatore-tag.is-collettiva {
+		background: #171414;
+		color: #ffffff;
+	}
+
+	.pl-curatore-tag.is-extra {
+		background: #fff4e5;
+		color: #9a4a00;
+		border: 1px solid rgba(154, 74, 0, 0.25);
+	}
+
+	.pl-mini-year {
+		font-size: 0.76rem;
+		color: var(--text-muted);
+		margin-bottom: 0.35rem;
+	}
+
+	.pl-mini-body h3 {
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.3;
+		margin-bottom: 0.75rem;
+	}
+
+	.pl-mini-body h3 a:hover {
+		color: var(--red);
+	}
+
+	.btn-mini-preview {
+		margin-top: auto;
+		padding: 0.5rem 0.75rem;
+		border-radius: 8px;
+		border: 1px solid var(--border);
+		background: var(--bg-soft);
+		color: var(--text);
+		font-family: inherit;
+		font-size: 0.78rem;
+		font-weight: 700;
+		cursor: pointer;
+		transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+	}
+
+	.btn-mini-preview:hover {
+		border-color: var(--red);
+		color: var(--red);
+		background: var(--bg-card);
+	}
+
+	@media (max-width: 700px) {
+		.curatori-filter-right,
+		.curatori-select {
+			width: 100%;
+			margin-left: 0;
+		}
+
+		.detail-playlists-grid {
+			grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+		}
+
+		.pl-mini-card {
+			max-width: none;
+		}
+	}
+</style>

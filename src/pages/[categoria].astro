@@ -1,0 +1,142 @@
+---
+// src/pages/archivio/[categoria].astro
+import Layout from '../layouts/Layout.astro';
+import PlaylistCard from '../components/PlaylistCard.astro';
+import { CATEGORIE_PRINCIPALI, getPlaylistPerCategoria } from '../utils/archivio.js';
+
+export function getStaticPaths() {
+	return CATEGORIE_PRINCIPALI.map((cat) => ({
+		params: { categoria: cat.slug },
+		props: { categoriaInfo: cat },
+	}));
+}
+
+const { categoria } = Astro.params;
+const { categoriaInfo } = Astro.props;
+const playlists = getPlaylistPerCategoria(categoria);
+---
+
+<Layout title={`${categoriaInfo.nome} — Archivio Musicabbona`}>
+	<div class="breadcrumb">
+		<a href="/archivio">← Torna all'Archivio</a>
+	</div>
+
+	<section class="page-header">
+		<h1>{categoriaInfo.nome}</h1>
+		<p>
+			{categoriaInfo.descrizione} (<span id="conteggio-playlist">{playlists.length}</span> playlist)
+		</p>
+
+		<div id="filtro-autore-banner" class="filtro-banner" hidden>
+			<span>Filtro attivo per: <strong id="nome-autore-attivo"></strong></span>
+			<a href={`/archivio/${categoria}`} class="reset-filtro-btn">Mostra tutte ✕</a>
+		</div>
+	</section>
+
+	<div class="playlist-grid" id="playlist-grid">
+		{playlists.map((playlist) => (
+			<div
+				class="playlist-item-wrapper"
+				data-titolo={playlist.titolo || ''}
+				data-curatore={(playlist.curatore || '').toLowerCase()}
+			>
+				<PlaylistCard playlist={playlist} />
+			</div>
+		))}
+	</div>
+</Layout>
+
+<script>
+	const params = new URLSearchParams(window.location.search);
+	const autore = params.get('autore');
+
+	if (autore) {
+		const nomePulito = autore.trim().toLowerCase();
+		// Cerca "7 x 7 Nome -" oppure "7 x 7 Nome* -" (case-insensitive)
+		const escaped = nomePulito.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		const regexAutore = new RegExp(`^7\\s*x\\s*7\\s+${escaped}\\*?\\s*-`, 'i');
+
+		const items = document.querySelectorAll('.playlist-item-wrapper');
+		let visibili = 0;
+
+		items.forEach((el) => {
+			const titolo = (el.getAttribute('data-titolo') || '').trim();
+			const curatore = (el.getAttribute('data-curatore') || '').trim();
+			const match = regexAutore.test(titolo) || (nomePulito && curatore === nomePulito);
+
+			if (match) {
+				el.style.display = '';
+				visibili++;
+			} else {
+				el.style.display = 'none';
+			}
+		});
+
+		const banner = document.getElementById('filtro-autore-banner');
+		const labelNome = document.getElementById('nome-autore-attivo');
+		const conteggioEl = document.getElementById('conteggio-playlist');
+
+		if (banner && labelNome) {
+			labelNome.textContent = autore.trim();
+			banner.hidden = false;
+		}
+		if (conteggioEl) {
+			conteggioEl.textContent = String(visibili);
+		}
+	}
+</script>
+
+<style>
+	.breadcrumb {
+		margin-bottom: 1rem;
+	}
+	.breadcrumb a {
+		color: var(--muted);
+		text-decoration: none;
+		font-size: 0.9rem;
+	}
+	.breadcrumb a:hover {
+		color: var(--text);
+	}
+	.page-header {
+		margin-bottom: 2rem;
+	}
+	.page-header h1 {
+		margin: 0 0 0.4rem;
+		font-size: 2.2rem;
+	}
+	.page-header p {
+		margin: 0;
+		color: var(--muted);
+	}
+	.filtro-banner {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.85rem;
+		margin-top: 1rem;
+		padding: 0.5rem 0.9rem;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		font-size: 0.9rem;
+	}
+	.filtro-banner[hidden] {
+		display: none;
+	}
+	.reset-filtro-btn {
+		color: var(--text);
+		text-decoration: none;
+		font-weight: 600;
+		padding: 0.2rem 0.55rem;
+		border-radius: 6px;
+		background: rgba(255, 255, 255, 0.1);
+	}
+	.reset-filtro-btn:hover {
+		background: rgba(255, 255, 255, 0.2);
+	}
+	.playlist-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		gap: 1.5rem;
+	}
+</style>

@@ -1,0 +1,159 @@
+---
+const piattaforme = [
+  { id: 'spotify', nome: 'Spotify' },
+  { id: 'youtube_music', nome: 'YouTube Music' },
+  { id: 'tidal', nome: 'TIDAL' },
+  { id: 'amazon_music', nome: 'Amazon Music' },
+  { id: 'qobuz', nome: 'Qobuz' },
+];
+---
+
+<div class="platform-selector" role="group" aria-label="Seleziona piattaforma di streaming">
+  {piattaforme.map((p) => (
+    <button
+      type="button"
+      class="platform-btn"
+      data-platform={p.id}
+      aria-pressed="false"
+    >
+      <span class="platform-icon" aria-hidden="true">
+        {p.id === 'spotify' && (
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M7.5 9.3c3.3-1 7-.9 9.8.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M8.3 12.2c2.7-.8 5.6-.7 7.9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M9 15c2-.6 4.2-.5 5.9.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        )}
+        {p.id === 'youtube_music' && (
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="10.8,9.8 15.2,12 10.8,14.2" />
+          </svg>
+        )}
+        {p.id === 'tidal' && (
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <polygon points="12,4.5 15.5,8 12,11.5 8.5,8" />
+            <polygon points="6.5,10 10,13.5 6.5,17 3,13.5" />
+            <polygon points="17.5,10 21,13.5 17.5,17 14,13.5" />
+            <polygon points="12,15.5 15.5,19 12,22.5 8.5,19" />
+          </svg>
+        )}
+        {p.id === 'amazon_music' && (
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M5.5 14.5c3.8 2.8 9.2 2.8 13 0" />
+            <path d="M16.2 13.8l2.5.7-.9 2.4" />
+            <path d="M8.5 8.5h7" />
+            <path d="M12 8.5v4.5" />
+          </svg>
+        )}
+        {p.id === 'qobuz' && (
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11.5" cy="11.5" r="6.5" />
+            <circle cx="11.5" cy="11.5" r="2.2" fill="currentColor" stroke="none" />
+            <line x1="16.2" y1="16.2" x2="20" y2="20" stroke-linecap="round" />
+          </svg>
+        )}
+      </span>
+      <span class="platform-label">{p.nome}</span>
+    </button>
+  ))}
+</div>
+
+<style>
+  .platform-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .platform-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #d4c5c5;
+    border-radius: 999px;
+    background: #fff;
+    color: #261616;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  }
+
+  .platform-btn:hover {
+    border-color: #9e1b24;
+    color: #9e1b24;
+  }
+
+  .platform-btn.is-active,
+  .platform-btn[aria-pressed="true"] {
+    background: #9e1b24;
+    border-color: #9e1b24;
+    color: #ffffff;
+  }
+
+  .platform-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .platform-label {
+    white-space: nowrap;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const STORAGE_KEY = 'musicabbona_platform';
+    const buttons = Array.from(document.querySelectorAll('.platform-btn[data-platform]'));
+    if (!buttons.length) return;
+
+    function applyPlatform(platformId) {
+      const valid = buttons.some((b) => b.dataset.platform === platformId);
+      const selected = valid ? platformId : 'spotify';
+
+      buttons.forEach((btn) => {
+        const active = btn.dataset.platform === selected;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, selected);
+      } catch (_) {}
+
+      window.dispatchEvent(
+        new CustomEvent('musicabbona:platform-change', { detail: { platform: selected } })
+      );
+    }
+
+    let initial = 'spotify';
+    try {
+      initial = localStorage.getItem(STORAGE_KEY) || 'spotify';
+    } catch (_) {}
+    applyPlatform(initial);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => applyPlatform(btn.dataset.platform));
+    });
+
+    window.addEventListener('musicabbona:platform-change', (e) => {
+      const next = e.detail?.platform;
+      if (!next) return;
+      buttons.forEach((btn) => {
+        const active = btn.dataset.platform === next;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,891 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+	getTutteLePlaylist,
+	getTuttiIGeneri,
+	costruisciDescrizioneCuratore,
+} from '../utils/archivio.js';
+
+const categorie = [
+	{ id: '7x7', nome: '7×7' },
+	{ id: 'deriva', nome: 'Deriva' },
+	{ id: 'musicabbona', nome: 'Musicabbona' },
+];
+
+const playlists = getTutteLePlaylist();
+const generiDisponibili = getTuttiIGeneri(playlists);
+
+const anni = [...new Set(playlists.map((p) => p.displayYear).filter(Boolean))].sort((a, b) => {
+	const endA = Number(a.split('-').pop());
+	const endB = Number(b.split('-').pop());
+	if (endA !== endB) return endB - endA;
+	return b.localeCompare(a);
+});
+
+const previewMap = Object.fromEntries(
+	playlists.map((p) => [
+		p.id,
+		{
+			id: p.id,
+			title: p.title,
+			copertina: p.copertina,
+			descrizione: p.descrizione,
+			curatore: p.curatore,
+			curatoreRuolo: p.curatoreRuolo,
+			data: p.displayYear === '2018-2024' ? '2018–2024' : p.displayYear,
+			categoriaLabel: p.isDerivaExtra
+				? 'Deriva Extra'
+				: p.sevenType === 'collaboratori'
+					? '7×7 · Collaboratori'
+					: p.sevenType === 'membri'
+						? '7×7 · Membri'
+						: (categorie.find((c) => c.id === p.categoriaSlug)?.nome ?? p.categoriaSlug),
+			generi: p.generi || [],
+			brani: p.brani || [],
+			urls: p.urls,
+		},
+	])
+);
+---
+
+<Layout
+	title="Archivio | Musicabbona"
+	description="L'archivio storico delle playlist Musicabbona."
+>
+	<section class="archive-page">
+		<div class="container">
+			<header class="archive-header">
+				<div class="eyebrow">LA MEMORIA MUSICALE DELLA COMMUNITY</div>
+				<h1>ARCHIVIO.</h1>
+				<p class="intro">
+					Tutte le selezioni pubblicate da Musicabbona: filtra per genere, cerca un
+					artista o un brano, apri l'anteprima della tracklist o avvia subito
+					l'ascolto.
+				</p>
+			</header>
+
+			<div class="controls-panel" aria-label="Ricerca e filtri archivio">
+				<div class="search-bar-row">
+					<input
+						type="search"
+						id="archive-search"
+						class="search-input"
+						placeholder="Cerca curatore, artista, brano o titolo playlist..."
+						aria-label="Cerca curatore, artista, brano o playlist"
+					/>
+				</div>
+
+				<div class="filters">
+					<select id="category-filter" aria-label="Filtra per categoria">
+						<option value="">Tutte le categorie</option>
+						{categorie.map((c) => <option value={c.id}>{c.nome}</option>)}
+						<option value="curatori">Curatori</option>
+					</select>
+
+					<select id="seven-subfilter" aria-label="Filtra sotto-serie 7×7" hidden>
+						<option value="">Tutte le 7×7</option>
+						<option value="membri">7×7 dei membri</option>
+						<option value="collaboratori">7×7 dei collaboratori</option>
+					</select>
+
+					<select id="deriva-subfilter" aria-label="Filtra sotto-serie Deriva" hidden>
+						<option value="">Tutte le Deriva</option>
+						<option value="standard">Deriva</option>
+						<option value="extra">Deriva Extra</option>
+					</select>
+
+					{generiDisponibili.length > 0 && (
+						<select id="tag-filter" aria-label="Filtra per genere o tag">
+							<option value="">Tutti i generi / tag</option>
+							{generiDisponibili.map((g) => (
+								<option value={g.nome}>
+									#{g.nome} ({g.count})
+								</option>
+							))}
+						</select>
+					)}
+
+					<select id="year-filter" aria-label="Filtra per anno">
+						<option value="">Tutti gli anni</option>
+						{anni.map((a) => (
+							<option value={a}>
+								{a === '2018-2024' ? '2018–2024 (Musicabbona 01–27)' : a}
+							</option>
+						))}
+					</select>
+
+					<select id="sort-order" aria-label="Ordina playlist">
+						<option value="chrono-desc">Ordine cronologico (più recenti)</option>
+						<option value="chrono-asc">Ordine cronologico (meno recenti)</option>
+						<option value="alpha-asc">Ordine alfabetico (A → Z)</option>
+						<option value="alpha-desc">Ordine alfabetico (Z → A)</option>
+					</select>
+				</div>
+
+				<div class="controls-meta">
+					<span id="archive-count" class="archive-count" aria-live="polite">
+						{playlists.length} playlist
+					</span>
+					<button type="button" id="reset-filters" class="reset-btn" hidden>
+						Azzera filtri
+					</button>
+				</div>
+			</div>
+
+			<section class="archive-grid" id="archive-grid">
+				{playlists.length === 0 ? (
+					<div class="empty">
+						<strong>La nostra storia è tutta da riscoprire.</strong>
+						Stiamo preparando l'archivio delle playlist Musicabbona.<br />
+						Le selezioni storiche saranno disponibili qui prossimamente.
+					</div>
+				) : (
+					playlists.map((p, idx) => {
+						const descInfo = costruisciDescrizioneCuratore(p);
+						const searchHaystack = [
+							p.title,
+							p.curatore,
+							p.descrizione,
+							...(p.generi || []),
+							...(p.artistiList || []),
+							...(p.brani || []).map((b) => b.title),
+						]
+							.join(' ')
+							.toLowerCase();
+
+						return (
+							<article
+								class="playlist-card"
+								data-category={p.categoriaSlug}
+								data-seven-type={p.sevenType}
+								data-deriva-type={p.isDerivaExtra ? 'extra' : 'standard'}
+								data-year={p.displayYear}
+								data-year-order={p.yearOrder}
+								data-rank={p.chronoRank}
+								data-title={(p.title ?? '').toLowerCase()}
+								data-tags={(p.generi || []).join('|')}
+								data-search={searchHaystack}
+								data-index={idx}
+							>
+								<a
+									href={p.urls.spotify || '#'}
+									class="card-cover-link js-playlist-link"
+									data-playlist-title={p.title}
+									data-url-spotify={p.urls.spotify}
+									data-url-youtube={p.urls.youtube}
+									data-url-amazon={p.urls.amazon}
+									data-url-tidal={p.urls.tidal}
+									data-url-qobuz={p.urls.qobuz}
+								>
+									{p.copertina && (
+										<img src={p.copertina} alt={p.title} loading="lazy" />
+									)}
+								</a>
+
+								<div class="card-content">
+									<div class="card-top-meta">
+										<span class="category">
+											{p.isDerivaExtra
+												? 'Deriva Extra'
+												: p.sevenType === 'collaboratori'
+													? '7×7 · Collaboratori'
+													: p.sevenType === 'membri'
+														? '7×7 · Membri'
+														: (categorie.find((c) => c.id === p.categoriaSlug)?.nome ??
+															p.categoriaSlug)}
+										</span>
+										<span class="year-badge">
+											{p.displayYear === '2018-2024' ? '2018–2024' : p.displayYear}
+										</span>
+									</div>
+
+									<h2>
+										<a
+											href={p.urls.spotify || '#'}
+											class="js-playlist-link"
+											data-playlist-title={p.title}
+											data-url-spotify={p.urls.spotify}
+											data-url-youtube={p.urls.youtube}
+											data-url-amazon={p.urls.amazon}
+											data-url-tidal={p.urls.tidal}
+											data-url-qobuz={p.urls.qobuz}
+										>
+											{p.title}
+										</a>
+									</h2>
+
+									{p.generi?.length > 0 && (
+										<div class="card-tags">
+											{p.generi.slice(0, 4).map((g) => (
+												<button
+													type="button"
+													class="tag-chip js-tag-chip"
+													data-tag={g}
+												>
+													#{g}
+												</button>
+											))}
+										</div>
+									)}
+
+									{(descInfo.prima || descInfo.nome || descInfo.dopo) && (
+										<p class="card-desc">
+											{descInfo.prima}
+											{descInfo.nome && (
+												<a
+													href={descInfo.href}
+													class:list={[
+														'desc-curator-link',
+														{ 'is-collettiva': descInfo.isCollettiva },
+													]}
+												>
+													{descInfo.nome}
+												</a>
+											)}
+											{descInfo.dopo}
+										</p>
+									)}
+
+									<div class="card-footer-actions">
+										<button
+											type="button"
+											class="btn-preview js-open-preview"
+											data-pl-id={p.id}
+										>
+											<span>Brani &amp; Artisti</span>
+											<span class="track-count">{p.brani?.length || 0}</span>
+										</button>
+									</div>
+								</div>
+							</article>
+						);
+					})
+				)}
+				<div id="no-results-msg" class="empty" hidden>
+					<strong>Nessuna playlist trovata per questi filtri.</strong>
+					Prova a cambiare parola chiave, genere o anno.
+				</div>
+			</section>
+		</div>
+	</section>
+
+	<script
+		id="archive-preview-data"
+		type="application/json"
+		set:html={JSON.stringify(previewMap).replace(/</g, '\\u003c')}
+	/>
+
+	<script is:inline>
+		(function () {
+			function initArchivePage() {
+				const grid = document.getElementById('archive-grid');
+				if (!grid || grid.dataset.mbArchiveBound === '1') return;
+				grid.dataset.mbArchiveBound = '1';
+
+				const searchInput = document.getElementById('archive-search');
+				const categoryFilter = document.getElementById('category-filter');
+				const sevenSubfilter = document.getElementById('seven-subfilter');
+				const derivaSubfilter = document.getElementById('deriva-subfilter');
+				const tagFilter = document.getElementById('tag-filter');
+				const yearFilter = document.getElementById('year-filter');
+				const sortSelect = document.getElementById('sort-order');
+				const resetBtn = document.getElementById('reset-filters');
+				const countEl = document.getElementById('archive-count');
+				const noResultsMsg = document.getElementById('no-results-msg');
+				const cards = Array.from(grid.querySelectorAll('.playlist-card'));
+
+				let previewMap = {};
+				try {
+					const rawJson = document.getElementById('archive-preview-data');
+					if (rawJson) previewMap = JSON.parse(rawJson.textContent || '{}');
+				} catch (e) {}
+
+				grid.addEventListener('click', (e) => {
+					const prevBtn = e.target.closest('.js-open-preview');
+					if (prevBtn) {
+						const id = prevBtn.dataset.plId || '';
+						let pl = previewMap[id];
+						if (!pl) {
+							const card = prevBtn.closest('.playlist-card');
+							const coverImg = card ? card.querySelector('img') : null;
+							const linkEl = card ? card.querySelector('.js-playlist-link') : null;
+							pl = {
+								id,
+								title:
+									(linkEl && linkEl.dataset.playlistTitle) ||
+									(card && card.querySelector('h2')?.textContent?.trim()) ||
+									'Playlist',
+								copertina: coverImg ? coverImg.getAttribute('src') || '' : '',
+								descrizione: card ? (card.querySelector('.card-desc')?.textContent || '').trim() : '',
+								data: card ? (card.querySelector('.year-badge')?.textContent || '').trim() : '',
+								categoriaLabel: card ? (card.querySelector('.category')?.textContent || '').trim() : '',
+								generi: [],
+								brani: [],
+								urls: {
+									spotify: linkEl?.dataset.urlSpotify || '',
+									youtube: linkEl?.dataset.urlYoutube || '',
+									tidal: linkEl?.dataset.urlTidal || '',
+									qobuz: linkEl?.dataset.urlQobuz || '',
+									amazon: linkEl?.dataset.urlAmazon || '',
+								},
+							};
+						}
+						if (window.musicabbonaOpenPreview) {
+							window.musicabbonaOpenPreview(pl);
+						}
+						return;
+					}
+
+					const tagBtn = e.target.closest('.js-tag-chip');
+					if (tagBtn && tagFilter) {
+						const clickedTag = (tagBtn.dataset.tag || '').toLowerCase();
+						tagFilter.value = tagFilter.value.toLowerCase() === clickedTag ? '' : (tagBtn.dataset.tag || '');
+						updateArchive();
+						tagFilter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+					}
+				});
+
+				if (resetBtn) {
+					resetBtn.addEventListener('click', () => {
+						if (searchInput) searchInput.value = '';
+						if (categoryFilter) categoryFilter.value = '';
+						if (sevenSubfilter) sevenSubfilter.value = '';
+						if (derivaSubfilter) derivaSubfilter.value = '';
+						if (tagFilter) tagFilter.value = '';
+						if (yearFilter) yearFilter.value = '';
+						updateArchive();
+					});
+				}
+
+				function syncYearOptions(category, sevenType, derivaType) {
+					if (!yearFilter) return;
+					const availableYears = new Set();
+					cards.forEach((card) => {
+						const matchesCat = !category || card.dataset.category === category;
+						const matchesSeven =
+							category !== '7x7' || !sevenType || card.dataset.sevenType === sevenType;
+						const matchesDeriva =
+							category !== 'deriva' || !derivaType || card.dataset.derivaType === derivaType;
+						if (matchesCat && matchesSeven && matchesDeriva && card.dataset.year) {
+							availableYears.add(card.dataset.year);
+						}
+					});
+
+					Array.from(yearFilter.options).forEach((opt) => {
+						if (!opt.value) {
+							opt.hidden = false;
+							opt.disabled = false;
+							return;
+						}
+						const allowed = availableYears.has(opt.value);
+						opt.hidden = !allowed;
+						opt.disabled = !allowed;
+					});
+
+					if (yearFilter.value && !availableYears.has(yearFilter.value)) {
+						yearFilter.value = '';
+					}
+				}
+
+				function syncActiveTagChips(selectedTag) {
+					grid.querySelectorAll('.js-tag-chip').forEach((chip) => {
+						const isActive = Boolean(selectedTag) && (chip.dataset.tag || '').toLowerCase() === selectedTag;
+						chip.classList.toggle('is-active', isActive);
+					});
+				}
+
+				function updateArchive() {
+					const category = (categoryFilter && categoryFilter.value) || '';
+					if (category === 'curatori') {
+						window.location.href = '/curatori';
+						return;
+					}
+
+					const query = ((searchInput && searchInput.value) || '').trim().toLowerCase();
+					const selectedTag = ((tagFilter && tagFilter.value) || '').toLowerCase();
+					const isSeven = category === '7x7';
+					const isDeriva = category === 'deriva';
+
+					if (sevenSubfilter) {
+						sevenSubfilter.hidden = !isSeven;
+						if (!isSeven) sevenSubfilter.value = '';
+					}
+					if (derivaSubfilter) {
+						derivaSubfilter.hidden = !isDeriva;
+						if (!isDeriva) derivaSubfilter.value = '';
+					}
+
+					const sevenType = isSeven && sevenSubfilter ? sevenSubfilter.value : '';
+					const derivaType = isDeriva && derivaSubfilter ? derivaSubfilter.value : '';
+					syncYearOptions(category, sevenType, derivaType);
+					syncActiveTagChips(selectedTag);
+
+					const year = (yearFilter && yearFilter.value) || '';
+					const sortMode = (sortSelect && sortSelect.value) || 'chrono-desc';
+
+					const hasActiveFilters = Boolean(
+						query || category || sevenType || derivaType || selectedTag || year
+					);
+					if (resetBtn) {
+						resetBtn.hidden = !hasActiveFilters;
+					}
+
+					try {
+						localStorage.setItem('musicabbona_archive_sort', sortMode);
+					} catch (e) {}
+
+					const sorted = [...cards].sort((a, b) => {
+						if (sortMode === 'alpha-asc' || sortMode === 'alpha-desc') {
+							const cmp = (a.dataset.title || '').localeCompare(b.dataset.title || '', 'it', {
+								numeric: true,
+								sensitivity: 'base',
+							});
+							return sortMode === 'alpha-asc' ? cmp : -cmp;
+						}
+						const yearA = Number(a.dataset.yearOrder) || 0;
+						const yearB = Number(b.dataset.yearOrder) || 0;
+						if (yearA !== yearB) return sortMode === 'chrono-desc' ? yearB - yearA : yearA - yearB;
+						const rankA = Number(a.dataset.rank) || 0;
+						const rankB = Number(b.dataset.rank) || 0;
+						if (rankA !== rankB) return sortMode === 'chrono-desc' ? rankB - rankA : rankA - rankB;
+						return Number(a.dataset.index) - Number(b.dataset.index);
+					});
+
+					let visibleCount = 0;
+					sorted.forEach((card) => {
+						const matchesQuery = !query || (card.dataset.search || '').includes(query);
+						const matchesCategory = !category || card.dataset.category === category;
+						const matchesSevenSub = !isSeven || !sevenType || card.dataset.sevenType === sevenType;
+						const matchesDerivaSub = !isDeriva || !derivaType || card.dataset.derivaType === derivaType;
+						const cardTags = (card.dataset.tags || '').split('|').filter(Boolean);
+						const matchesTag = !selectedTag || cardTags.includes(selectedTag);
+						const matchesYear = !year || card.dataset.year === year;
+
+						const visible =
+							matchesQuery && matchesCategory && matchesSevenSub && matchesDerivaSub && matchesTag && matchesYear;
+						card.hidden = !visible;
+						if (visible) visibleCount++;
+						grid.appendChild(card);
+					});
+
+					if (noResultsMsg) {
+						noResultsMsg.hidden = visibleCount > 0 || cards.length === 0;
+						if (!noResultsMsg.hidden) grid.appendChild(noResultsMsg);
+					}
+					if (countEl) {
+						countEl.textContent = visibleCount === 1 ? '1 playlist' : `${visibleCount} playlist`;
+					}
+				}
+
+				try {
+					const params = new URLSearchParams(window.location.search);
+					const catParam = params.get('cat');
+					const tagParam = params.get('tag');
+					const qParam = params.get('q');
+					if (catParam && categoryFilter) categoryFilter.value = catParam;
+					if (tagParam && tagFilter) tagFilter.value = tagParam.toLowerCase();
+					if (qParam && searchInput) searchInput.value = qParam;
+
+					const savedSort = localStorage.getItem('musicabbona_archive_sort');
+					if (savedSort && sortSelect) sortSelect.value = savedSort;
+				} catch (e) {}
+
+				if (searchInput) searchInput.addEventListener('input', updateArchive);
+				if (categoryFilter) categoryFilter.addEventListener('change', updateArchive);
+				if (sevenSubfilter) sevenSubfilter.addEventListener('change', updateArchive);
+				if (derivaSubfilter) derivaSubfilter.addEventListener('change', updateArchive);
+				if (tagFilter) tagFilter.addEventListener('change', updateArchive);
+				if (yearFilter) yearFilter.addEventListener('change', updateArchive);
+				if (sortSelect) sortSelect.addEventListener('change', updateArchive);
+
+				updateArchive();
+			}
+
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', initArchivePage);
+			} else {
+				initArchivePage();
+			}
+			document.addEventListener('astro:page-load', initArchivePage);
+		})();
+	</script>
+</Layout>
+
+<style>
+	.archive-page {
+		padding: 3.5rem 0 5rem;
+	}
+
+	.archive-header {
+		margin-bottom: 2rem;
+	}
+
+	.eyebrow {
+		color: var(--red);
+		font-size: 0.75rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		margin: 0.45rem 0 0.85rem;
+		font-size: clamp(2.6rem, 6vw, 4.4rem);
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		line-height: 0.98;
+	}
+
+	.intro {
+		max-width: 640px;
+		color: var(--text-muted);
+		font-size: 0.98rem;
+		line-height: 1.65;
+		margin: 0;
+	}
+
+	.controls-panel {
+		background: var(--bg-card);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		padding: 1.15rem;
+		margin-bottom: 2.25rem;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.search-bar-row {
+		margin-bottom: 0.85rem;
+	}
+
+	.search-input {
+		width: 100%;
+		padding: 0.78rem 1rem;
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		background: var(--bg);
+		font-family: inherit;
+		font-size: 0.94rem;
+		color: var(--text);
+		transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+	}
+
+	.search-input::placeholder {
+		color: var(--text-muted);
+	}
+
+	.search-input:focus {
+		border-color: var(--red);
+		background: var(--bg-card);
+		box-shadow: 0 0 0 3px rgba(217, 30, 42, 0.1);
+		outline: none;
+	}
+
+	.filters {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		flex-wrap: wrap;
+	}
+
+	.filters select {
+		padding: 0.64rem 0.9rem;
+		min-width: 185px;
+		flex: 1 1 185px;
+		border: 1px solid var(--border);
+		border-radius: 9px;
+		background: var(--bg-card);
+		color: var(--text);
+		font-family: inherit;
+		font-size: 0.86rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	}
+
+	.filters select:hover,
+	.filters select:focus {
+		border-color: var(--red);
+		outline: none;
+	}
+
+	.filters select[hidden] {
+		display: none !important;
+	}
+
+	.controls-meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.archive-count {
+		font-size: 0.84rem;
+		font-weight: 700;
+		color: var(--text-muted);
+	}
+
+	.reset-btn {
+		padding: 0.34rem 0.72rem;
+		border-radius: 999px;
+		border: 1px solid rgba(217, 30, 42, 0.28);
+		background: var(--red-soft);
+		color: var(--red);
+		font-family: inherit;
+		font-size: 0.78rem;
+		font-weight: 700;
+		cursor: pointer;
+		transition: background-color 0.15s ease, color 0.15s ease;
+	}
+
+	.reset-btn[hidden] {
+		display: none !important;
+	}
+
+	.reset-btn:hover {
+		background: var(--red);
+		color: #ffffff;
+	}
+
+	.archive-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+		gap: 1.35rem;
+		align-items: stretch;
+	}
+
+	@media (min-width: 1200px) {
+		.archive-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	.playlist-card {
+		background: var(--bg-card);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		box-shadow: var(--shadow-sm);
+		transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+	}
+
+	.playlist-card[hidden],
+	.empty[hidden] {
+		display: none !important;
+	}
+
+	.playlist-card:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-md);
+		border-color: rgba(217, 30, 42, 0.45);
+	}
+
+	.card-cover-link {
+		display: block;
+		overflow: hidden;
+		background: var(--bg-soft);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.playlist-card img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		transition: transform 0.28s ease;
+	}
+
+	.playlist-card:hover img {
+		transform: scale(1.025);
+	}
+
+	.card-content {
+		padding: 1.1rem 1.15rem;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		gap: 0.55rem;
+	}
+
+	.card-top-meta {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.category {
+		color: var(--red);
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.year-badge {
+		color: var(--text-muted);
+		font-size: 0.76rem;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.playlist-card h2 {
+		font-size: 1.05rem;
+		font-weight: 700;
+		margin: 0;
+		line-height: 1.28;
+		letter-spacing: -0.015em;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.playlist-card h2 a {
+		transition: color 0.15s ease;
+	}
+
+	.playlist-card h2 a:hover {
+		color: var(--red);
+	}
+
+	.card-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.32rem;
+	}
+
+	.tag-chip {
+		background: var(--bg);
+		color: var(--text-muted);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		padding: 0.16rem 0.52rem;
+		font-family: inherit;
+		font-size: 0.71rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+	}
+
+	.tag-chip:hover,
+	.tag-chip.is-active {
+		background: var(--red-soft);
+		color: var(--red);
+		border-color: rgba(217, 30, 42, 0.35);
+		font-weight: 700;
+	}
+
+	.card-desc {
+		color: var(--text-muted);
+		font-size: 0.84rem;
+		line-height: 1.48;
+		margin: 0;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.desc-curator-link {
+		color: var(--red);
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.desc-curator-link:hover {
+		opacity: 0.82;
+	}
+
+	.desc-curator-link.is-collettiva {
+		color: var(--text);
+		font-weight: 800;
+	}
+
+	.card-footer-actions {
+		margin-top: auto;
+		padding-top: 0.65rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.btn-preview {
+		width: 100%;
+		padding: 0.54rem 0.8rem;
+		border-radius: 8px;
+		border: 1px solid var(--border);
+		background: var(--bg);
+		color: var(--text);
+		font-family: inherit;
+		font-size: 0.82rem;
+		font-weight: 700;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+	}
+
+	.btn-preview:hover {
+		border-color: var(--red);
+		color: var(--red);
+		background: var(--bg-card);
+	}
+
+	.track-count {
+		background: var(--bg-card);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		padding: 0.08rem 0.48rem;
+		font-size: 0.74rem;
+		font-weight: 800;
+		color: var(--text-muted);
+	}
+
+	.btn-preview:hover .track-count {
+		border-color: rgba(217, 30, 42, 0.25);
+		color: var(--red);
+	}
+
+	.empty {
+		padding: 3.5rem 1.5rem;
+		border: 1px dashed var(--border);
+		border-radius: var(--radius);
+		text-align: center;
+		color: var(--text-muted);
+		line-height: 1.7;
+		grid-column: 1 / -1;
+		background: var(--bg-card);
+	}
+
+	.empty strong {
+		display: block;
+		color: var(--text);
+		font-size: 1.15rem;
+		margin-bottom: 0.45rem;
+	}
+
+	@media (max-width: 700px) {
+		.archive-page {
+			padding: 2.5rem 0 4rem;
+		}
+
+		.controls-panel {
+			padding: 0.95rem;
+		}
+
+		.filters select,
+		.search-input {
+			width: 100%;
+			min-width: 0;
+			flex: 1 1 100%;
+		}
+	}
+</style>
