@@ -162,7 +162,7 @@ const currentPath = Astro.url.pathname;
 			</div>
 		</div>
 
-		<!-- Player integrato fisso in basso -->
+		<!-- Player integrato fisso in basso (solo desktop) -->
 		<aside
 			id="mb-dock-player"
 			class="mb-dock"
@@ -316,10 +316,57 @@ const currentPath = Astro.url.pathname;
 				let spotifyPendingUri = null;
 				let spotifyScriptRequested = false;
 
+				function isMobileOrTabletEmbedDisabled() {
+					if (typeof window === 'undefined' || !window.matchMedia) return false;
+					return (
+						window.matchMedia('(max-width: 1024px)').matches ||
+						window.matchMedia('(pointer: coarse) and (max-width: 1024px)').matches
+					);
+				}
+
+				function teardownEmbeddedPlayers() {
+					const dock = document.getElementById('mb-dock-player');
+					const dockIframe = document.getElementById('mb-dock-iframe');
+					const spotifyHost = document.getElementById('mb-dock-spotify-host');
+
+					if (dock) {
+						dock.hidden = true;
+						dock.classList.remove('is-minimized');
+					}
+					if (dockIframe) {
+						dockIframe.hidden = true;
+						if (currentIframeEmbedUrl || dockIframe.getAttribute('src') !== 'about:blank') {
+							currentIframeEmbedUrl = '';
+							dockIframe.src = 'about:blank';
+						}
+					}
+					if (spotifyHost) {
+						spotifyHost.hidden = true;
+						spotifyHost.innerHTML = '';
+					}
+					try {
+						if (spotifyController) spotifyController.pause();
+					} catch (e) {}
+					spotifyController = null;
+					spotifyControllerReady = false;
+					spotifyPendingUri = null;
+					document.body.classList.remove('has-dock-player');
+				}
+
+				function openExternalUrl(url) {
+					if (!url || url === '#') return;
+					window.open(url, '_blank', 'noopener,noreferrer');
+				}
+
 				function ensureSpotifyIFrameApi() {
+					if (isMobileOrTabletEmbedDisabled()) return;
 					if (spotifyApi) return;
 					const prevReady = window.onSpotifyIframeApiReady;
 					window.onSpotifyIframeApiReady = (IFrameAPI) => {
+						if (isMobileOrTabletEmbedDisabled()) {
+							teardownEmbeddedPlayers();
+							return;
+						}
 						spotifyApi = IFrameAPI;
 						if (typeof prevReady === 'function') {
 							try {
@@ -343,6 +390,10 @@ const currentPath = Astro.url.pathname;
 				}
 
 				function playSpotifyUri(uri, { forceReload = true } = {}) {
+					if (isMobileOrTabletEmbedDisabled()) {
+						teardownEmbeddedPlayers();
+						return;
+					}
 					if (!uri) return;
 					const dock = document.getElementById('mb-dock-player');
 					const dockIframe = document.getElementById('mb-dock-iframe');
@@ -473,6 +524,10 @@ const currentPath = Astro.url.pathname;
 				}
 
 				function loadEmbedIntoDock(embedUrl, forceReload = true) {
+					if (isMobileOrTabletEmbedDisabled()) {
+						teardownEmbeddedPlayers();
+						return;
+					}
 					const dock = document.getElementById('mb-dock-player');
 					const dockIframe = document.getElementById('mb-dock-iframe');
 					const spotifyHost = document.getElementById('mb-dock-spotify-host');
@@ -708,6 +763,14 @@ const currentPath = Astro.url.pathname;
 						embedUrl: null,
 					};
 
+					if (isMobileOrTabletEmbedDisabled()) {
+						teardownEmbeddedPlayers();
+						if (forceReload) {
+							openExternalUrl(action.url);
+						}
+						return;
+					}
+
 					const displayTitle = tr.album
 						? `${tr.album}${tr.artists?.length ? ' — ' + tr.artists.join(', ') : ''}`
 						: tr.title || 'Disco';
@@ -741,7 +804,7 @@ const currentPath = Astro.url.pathname;
 					} else {
 						loadEmbedIntoDock(null, true);
 						if (forceReload && action.url && action.url !== '#') {
-							window.open(action.url, '_blank', 'noopener,noreferrer');
+							openExternalUrl(action.url);
 						}
 					}
 				}
@@ -824,6 +887,14 @@ const currentPath = Astro.url.pathname;
 					currentActivePlaylist = data;
 					const action = resolvePlaylistAction(data);
 
+					if (isMobileOrTabletEmbedDisabled()) {
+						teardownEmbeddedPlayers();
+						if (forceReload) {
+							openExternalUrl(action.url);
+						}
+						return;
+					}
+
 					const dockTitle = document.getElementById('mb-dock-title');
 					const dockBadge = document.getElementById('mb-dock-badge');
 					const dockExt = document.getElementById('mb-dock-ext');
@@ -842,7 +913,7 @@ const currentPath = Astro.url.pathname;
 					} else {
 						loadEmbedIntoDock(null, true);
 						if (forceReload && action.url && action.url !== '#') {
-							window.open(action.url, '_blank', 'noopener,noreferrer');
+							openExternalUrl(action.url);
 						}
 					}
 				}
@@ -1058,12 +1129,16 @@ const currentPath = Astro.url.pathname;
 					renderPlatformDropdown(platform);
 					syncPlaylistLinks();
 
-					const dock = document.getElementById('mb-dock-player');
-					if (dock && !dock.hidden) {
-						if (currentActivePlaylist) {
-							openPlaylistPlayback(currentActivePlaylist, { forceReload: false });
-						} else if (currentActiveAlbum) {
-							openAlbumInSite(currentActiveAlbum, { forceReload: false });
+					if (isMobileOrTabletEmbedDisabled()) {
+						teardownEmbeddedPlayers();
+					} else {
+						const dock = document.getElementById('mb-dock-player');
+						if (dock && !dock.hidden) {
+							if (currentActivePlaylist) {
+								openPlaylistPlayback(currentActivePlaylist, { forceReload: false });
+							} else if (currentActiveAlbum) {
+								openAlbumInSite(currentActiveAlbum, { forceReload: false });
+							}
 						}
 					}
 
@@ -1174,9 +1249,13 @@ const currentPath = Astro.url.pathname;
 						updateActiveNav();
 						syncPlaylistLinks();
 
-						const dock = document.getElementById('mb-dock-player');
-						if (dock && !dock.hidden) {
-							document.body.classList.add('has-dock-player');
+						if (isMobileOrTabletEmbedDisabled()) {
+							teardownEmbeddedPlayers();
+						} else {
+							const dock = document.getElementById('mb-dock-player');
+							if (dock && !dock.hidden) {
+								document.body.classList.add('has-dock-player');
+							}
 						}
 
 						document.dispatchEvent(new Event('astro:page-load'));
@@ -1258,19 +1337,9 @@ const currentPath = Astro.url.pathname;
 					}
 
 					if (e.target.closest('#mb-dock-close')) {
-						const dock = document.getElementById('mb-dock-player');
-						const dockIframe = document.getElementById('mb-dock-iframe');
-						if (dock && dockIframe) {
-							dock.hidden = true;
-							currentIframeEmbedUrl = '';
-							dockIframe.src = 'about:blank';
-							try {
-								if (spotifyController) spotifyController.pause();
-							} catch (err) {}
-							currentActivePlaylist = null;
-							currentActiveAlbum = null;
-							document.body.classList.remove('has-dock-player');
-						}
+						teardownEmbeddedPlayers();
+						currentActivePlaylist = null;
+						currentActiveAlbum = null;
 						return;
 					}
 
@@ -1332,6 +1401,12 @@ const currentPath = Astro.url.pathname;
 					});
 				});
 
+				window.addEventListener('resize', () => {
+					if (isMobileOrTabletEmbedDisabled()) {
+						teardownEmbeddedPlayers();
+					}
+				});
+
 				document.addEventListener('keydown', (e) => {
 					if (e.key === 'Escape') {
 						setDropdownOpen(false);
@@ -1346,9 +1421,13 @@ const currentPath = Astro.url.pathname;
 					setDropdownOpen(false);
 					applyPlatformPreference(getSavedPlatform());
 					updateActiveNav();
-					const dock = document.getElementById('mb-dock-player');
-					if (dock && !dock.hidden) {
-						document.body.classList.add('has-dock-player');
+					if (isMobileOrTabletEmbedDisabled()) {
+						teardownEmbeddedPlayers();
+					} else {
+						const dock = document.getElementById('mb-dock-player');
+						if (dock && !dock.hidden) {
+							document.body.classList.add('has-dock-player');
+						}
 					}
 					document.dispatchEvent(new Event('astro:page-load'));
 				};
@@ -1716,6 +1795,26 @@ const currentPath = Astro.url.pathname;
 
 	.mb-dock.is-minimized .mb-dock-frame-wrap {
 		display: none;
+	}
+
+	@media (max-width: 1024px) {
+		#mb-dock-player,
+		.mb-dock {
+			display: none !important;
+		}
+		body.has-dock-player {
+			padding-bottom: 0 !important;
+		}
+	}
+
+	@media (pointer: coarse) and (max-width: 1024px) {
+		#mb-dock-player,
+		.mb-dock {
+			display: none !important;
+		}
+		body.has-dock-player {
+			padding-bottom: 0 !important;
+		}
 	}
 
 	.mb-modal {
