@@ -353,9 +353,16 @@ const currentPath = Astro.url.pathname;
 					document.body.classList.remove('has-dock-player');
 				}
 
+				function normalizeExternalMusicUrl(url) {
+					if (!url) return url;
+					if (!isMobileOrTabletEmbedDisabled()) return url;
+					return url.replace(/^https?:\/\/play\.qobuz\.com\//i, 'https://open.qobuz.com/');
+				}
+
 				function openExternalUrl(url) {
 					if (!url || url === '#') return;
-					window.open(url, '_blank', 'noopener,noreferrer');
+					const targetUrl = normalizeExternalMusicUrl(url);
+					window.open(targetUrl, '_blank', 'noopener,noreferrer');
 				}
 
 				function ensureSpotifyIFrameApi() {
@@ -1093,7 +1100,8 @@ const currentPath = Astro.url.pathname;
 							amazon: card.dataset.urlAmazon || '',
 						};
 
-						const targetUrl = urlMap[selectedPlat] || '#';
+						const rawUrl = urlMap[selectedPlat] || '';
+						const targetUrl = rawUrl ? normalizeExternalMusicUrl(rawUrl) : '#';
 						card.setAttribute('href', targetUrl);
 						const title = card.dataset.playlistTitle || 'playlist';
 						card.setAttribute('title', `Avvia "${title}" su ${activeLabel}`);
@@ -1116,7 +1124,7 @@ const currentPath = Astro.url.pathname;
 							};
 							const resolved = resolveAlbumForPlatform(trData, selectedPlat);
 							if (resolved && resolved.url) {
-								albEl.setAttribute('href', resolved.url);
+								albEl.setAttribute('href', normalizeExternalMusicUrl(resolved.url));
 							}
 						}
 					});
