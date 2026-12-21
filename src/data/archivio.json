@@ -12308,166 +12308,170 @@
       "tracks": [
         {
           "position": 1,
-          "spotify_id": "2VkFv0nmeIbg6Zha8A0PdK",
-          "title": "Amsterdam, Pt. 2",
+          "spotify_id": "3SX9ahF5uHWzzVB7RHOvzi",
+          "title": "Canzone per Natale",
           "artists": [
-            "Diaframma"
+            "Morgan"
           ],
           "artist_ids": [
-            "7Ij7JYPkWzIf5OOuLwD87L"
+            "6RUY9TXdPIoeOExtd9twr0"
           ],
-          "album": "Siberia",
-          "album_id": "4O7mAOBRADlo1G9JDsXtmR",
-          "album_release_date": "2006-04-20",
-          "duration_ms": 329012,
-          "isrc": "IT0680700175",
-          "spotify_url": "https://open.spotify.com/track/2VkFv0nmeIbg6Zha8A0PdK",
+          "album": "Canzoni Dell'Appartamento",
+          "album_id": "4XbtTCgviO0ez2bVeQAOV3",
+          "album_release_date": "2003-05-06",
+          "duration_ms": 188546,
+          "isrc": "ITM000300169",
+          "spotify_url": "https://open.spotify.com/track/3SX9ahF5uHWzzVB7RHOvzi",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b27306a8b6cb8498de324e6f4698",
-            "https://i.scdn.co/image/ab67616d00001e0206a8b6cb8498de324e6f4698",
-            "https://i.scdn.co/image/ab67616d0000485106a8b6cb8498de324e6f4698"
+            "https://i.scdn.co/image/ab67616d0000b273c9f7fc97fc2794c5d15e22a3",
+            "https://i.scdn.co/image/ab67616d00001e02c9f7fc97fc2794c5d15e22a3",
+            "https://i.scdn.co/image/ab67616d00004851c9f7fc97fc2794c5d15e22a3"
           ]
         },
         {
           "position": 2,
-          "spotify_id": "3KhiRXnFCEsLVF6jSRxwq1",
-          "title": "Sentimental Love",
+          "spotify_id": "0O6miCIqoviyvtvYIMvAr0",
+          "title": "Canzone Di Natale",
           "artists": [
-            "Neon"
+            "The Zen Circus"
           ],
           "artist_ids": [
-            "0Fj0yeArR8KoOFAwtI4brK"
+            "7nrxF1ilcwJNHofGUfsC84"
           ],
-          "album": "Obsessions",
-          "album_id": "27ng7RU0OAs3mREhIZm1oy",
-          "album_release_date": "1982-01-01",
-          "duration_ms": 211866,
-          "isrc": "ITF708212023",
-          "spotify_url": "https://open.spotify.com/track/3KhiRXnFCEsLVF6jSRxwq1",
+          "album": "Andate Tutti Affanculo",
+          "album_id": "7pRRlzKW7dzUWzBDMuOqNz",
+          "album_release_date": "2009-09-11",
+          "duration_ms": 414026,
+          "isrc": "ITP840900360",
+          "spotify_url": "https://open.spotify.com/track/0O6miCIqoviyvtvYIMvAr0",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273742e2f30063341c9bef79b4a",
-            "https://i.scdn.co/image/ab67616d00001e02742e2f30063341c9bef79b4a",
-            "https://i.scdn.co/image/ab67616d00004851742e2f30063341c9bef79b4a"
+            "https://i.scdn.co/image/ab67616d0000b2735d1b14bf9b3723361c030770",
+            "https://i.scdn.co/image/ab67616d00001e025d1b14bf9b3723361c030770",
+            "https://i.scdn.co/image/ab67616d000048515d1b14bf9b3723361c030770"
           ]
         },
         {
           "position": 3,
-          "spotify_id": "3j6AsbV1R92VNpitytT2Vj",
-          "title": "La preda",
+          "spotify_id": "2hfybiF8Nl9Tlx5PPM1xgv",
+          "title": "E Così Viene Natale",
           "artists": [
-            "Litfiba"
+            "Adelmo E I Suoi Sorapis"
           ],
           "artist_ids": [
-            "1HmcAWATwElCmQheMCKGI7"
+            "1l6UJRjvTTC0USh427p3is"
           ],
-          "album": "Desaparecido",
-          "album_id": "6WJVfv26kvoklzfhxAWAGG",
-          "album_release_date": "1985",
-          "duration_ms": 170333,
-          "isrc": "ITR008500251",
-          "spotify_url": "https://open.spotify.com/track/3j6AsbV1R92VNpitytT2Vj",
+          "album": "Waltzer D'Un Blues",
+          "album_id": "47Jx8eLB8nqw0iQWQfMWbN",
+          "album_release_date": "1993-01-01",
+          "duration_ms": 274373,
+          "isrc": "IT7009302480",
+          "spotify_url": "https://open.spotify.com/track/2hfybiF8Nl9Tlx5PPM1xgv",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273a53acb368ad3f30536211a72",
-            "https://i.scdn.co/image/ab67616d00001e02a53acb368ad3f30536211a72",
-            "https://i.scdn.co/image/ab67616d00004851a53acb368ad3f30536211a72"
+            "https://i.scdn.co/image/ab67616d0000b273f00580d3ff3ec41f7587f884",
+            "https://i.scdn.co/image/ab67616d00001e02f00580d3ff3ec41f7587f884",
+            "https://i.scdn.co/image/ab67616d00004851f00580d3ff3ec41f7587f884"
           ]
         },
         {
           "position": 4,
-          "spotify_id": "4q1VJyn0iTOvKbK5jl4jKg",
-          "title": "Elena",
+          "spotify_id": "6Y5YBiOAieEs1JOYpSivwb",
+          "title": "O è Natale tutti i giorni... (feat. Jovanotti) - Live",
           "artists": [
-            "Diaframma"
+            "Luca Carboni",
+            "Jovanotti"
           ],
           "artist_ids": [
-            "7Ij7JYPkWzIf5OOuLwD87L"
+            "1wmD3O9TEeshZVuFVgpm0g",
+            "7tmMPdOmFvdRvbj2aWoiRi"
           ],
-          "album": "Siberia",
-          "album_id": "4O7mAOBRADlo1G9JDsXtmR",
-          "album_release_date": "2006-04-20",
-          "duration_ms": 252081,
-          "isrc": "IT0680700176",
-          "spotify_url": "https://open.spotify.com/track/4q1VJyn0iTOvKbK5jl4jKg",
+          "album": "Diario Carboni",
+          "album_id": "2XZZ7BHbWNrB0LrVhy41tA",
+          "album_release_date": "1993-08-25",
+          "duration_ms": 273666,
+          "isrc": "ITB009300215",
+          "spotify_url": "https://open.spotify.com/track/6Y5YBiOAieEs1JOYpSivwb",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b27306a8b6cb8498de324e6f4698",
-            "https://i.scdn.co/image/ab67616d00001e0206a8b6cb8498de324e6f4698",
-            "https://i.scdn.co/image/ab67616d0000485106a8b6cb8498de324e6f4698"
+            "https://i.scdn.co/image/ab67616d0000b2734aea1f8f23c49bad39f02aec",
+            "https://i.scdn.co/image/ab67616d00001e024aea1f8f23c49bad39f02aec",
+            "https://i.scdn.co/image/ab67616d000048514aea1f8f23c49bad39f02aec"
           ]
         },
         {
           "position": 5,
-          "spotify_id": "3qv1YpWoBco7U9WyZzIC5W",
-          "title": "Chernobyl - Hiroshima",
+          "spotify_id": "6J3YhqaJ5F0OzORCqMGx9d",
+          "title": "Far Natale",
           "artists": [
-            "Incontrollabili Serpenti"
+            "Renato Zero",
+            "The Citizens of Halloween"
           ],
           "artist_ids": [
-            "52etPG3kEF9XdWvi83IPPt"
+            "7i7EQonx0GrqoKiNQL4gFO",
+            "164hs3x1Tsp3FgJWNHee1r"
           ],
-          "album": "Snow White and Gorbacev",
-          "album_id": "4r40QF7bUw5NHHdrEaWET7",
-          "album_release_date": "2025-03-07",
-          "duration_ms": 231962,
-          "isrc": "ITRDA2300068",
-          "spotify_url": "https://open.spotify.com/track/3qv1YpWoBco7U9WyZzIC5W",
+          "album": "Tim Burton's Nightmare Before Christmas (Colonna Sonora Originale)",
+          "album_id": "6cS8pF3uD5k8FPNzoYF4xW",
+          "album_release_date": "1993-01-01",
+          "duration_ms": 238133,
+          "isrc": "USWD10629941",
+          "spotify_url": "https://open.spotify.com/track/6J3YhqaJ5F0OzORCqMGx9d",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b2731510e05336415b0f31118a7f",
-            "https://i.scdn.co/image/ab67616d00001e021510e05336415b0f31118a7f",
-            "https://i.scdn.co/image/ab67616d000048511510e05336415b0f31118a7f"
+            "https://i.scdn.co/image/ab67616d0000b273db1da529accfd3a10b382359",
+            "https://i.scdn.co/image/ab67616d00001e02db1da529accfd3a10b382359",
+            "https://i.scdn.co/image/ab67616d00004851db1da529accfd3a10b382359"
           ]
         },
         {
           "position": 6,
-          "spotify_id": "1iWleDH5qHTDkXWdcaR9Y5",
-          "title": "America",
+          "spotify_id": "4xM4ctOb3WswWUQzutFh1P",
+          "title": "Natale",
           "artists": [
-            "Moda"
+            "Francesco De Gregori"
           ],
           "artist_ids": [
-            "673QYq4baYQPjKAvhKiDSE"
+            "16FJYC4FqKhZXiXIzMI4ul"
           ],
-          "album": "ChimentidanzaSilenda",
-          "album_id": "2Z2J5HJZrD10CsNMvJVviw",
-          "album_release_date": "2008-11-01",
-          "duration_ms": 242000,
-          "isrc": "USV351360179",
-          "spotify_url": "https://open.spotify.com/track/1iWleDH5qHTDkXWdcaR9Y5",
+          "album": "De Gregori",
+          "album_id": "7lXs5nwf9uayxVnjDqB16J",
+          "album_release_date": "1978",
+          "duration_ms": 155466,
+          "isrc": "ITB007701008",
+          "spotify_url": "https://open.spotify.com/track/4xM4ctOb3WswWUQzutFh1P",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273201ee9c93618635eaf3b730c",
-            "https://i.scdn.co/image/ab67616d00001e02201ee9c93618635eaf3b730c",
-            "https://i.scdn.co/image/ab67616d00004851201ee9c93618635eaf3b730c"
+            "https://i.scdn.co/image/ab67616d0000b2736cfdda9f2290b2781c5fce0a",
+            "https://i.scdn.co/image/ab67616d00001e026cfdda9f2290b2781c5fce0a",
+            "https://i.scdn.co/image/ab67616d000048516cfdda9f2290b2781c5fce0a"
           ]
         },
         {
           "position": 7,
-          "spotify_id": "68T6P8YSmh6m5uzzk5GEq2",
-          "title": "Sant'Andrea",
+          "spotify_id": "4bIN2VG8jw7nIhz6dfqInh",
+          "title": "Natale allo zenzero",
           "artists": [
-            "Denovo"
+            "Elio e le Storie Tese"
           ],
           "artist_ids": [
-            "2wkL7lhk9Bh9SOM3giTdMu"
+            "61r4cE4aoOD50wPNhQ5fF7"
           ],
-          "album": "Persuasione",
-          "album_id": "1Sx6Ob4S7cIpITyg0vdhOh",
-          "album_release_date": "1987",
-          "duration_ms": 161386,
-          "isrc": "ITB201932005",
-          "spotify_url": "https://open.spotify.com/track/68T6P8YSmh6m5uzzk5GEq2",
+          "album": "Baffo Natale Compilation (Le canzoni di Natale di Radio Deejay)",
+          "album_id": "67CCckd3SRaZZLJFBYnL74",
+          "album_release_date": "2005-11-01",
+          "duration_ms": 271213,
+          "isrc": "ITD750500112",
+          "spotify_url": "https://open.spotify.com/track/4bIN2VG8jw7nIhz6dfqInh",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273bc254bc837b1ac0ba9a052ab",
-            "https://i.scdn.co/image/ab67616d00001e02bc254bc837b1ac0ba9a052ab",
-            "https://i.scdn.co/image/ab67616d00004851bc254bc837b1ac0ba9a052ab"
+            "https://i.scdn.co/image/ab67616d0000b2739f2f20b828c6651d88b4f9c1",
+            "https://i.scdn.co/image/ab67616d00001e029f2f20b828c6651d88b4f9c1",
+            "https://i.scdn.co/image/ab67616d000048519f2f20b828c6651d88b4f9c1"
           ]
         }
       ],
       "genres": [
-        "dark wave",
-        "gothic rock",
-        "indie",
+        "pop rock",
         "italian",
-        "new wave",
-        "dark"
+        "rock",
+        "singer-songwriter",
+        "bebop",
+        "folk rock"
       ]
     },
     {
@@ -12698,412 +12702,326 @@
       "tracks": [
         {
           "position": 1,
-          "spotify_id": "0I0BaWFU6pA2LlbVaWadyB",
-          "title": "Funkadelico (feat. Piotta) - Remastered",
+          "spotify_id": "09S0leNh2prmPrpG1gIjvb",
+          "title": "Black Coffee",
           "artists": [
-            "Ice One",
-            "Piotta"
+            "Peggy Lee"
           ],
           "artist_ids": [
-            "6Fa7NNjFGrHEEsUdvln23o",
-            "1BOlQSV8XJgH0adrCt1wUx"
+            "602DnpaSXJB4b9DZrvxbDc"
           ],
-          "album": "B-boy maniaco (Remastered)",
-          "album_id": "6GDwC5wSQqd09Z9O9jMSAN",
-          "album_release_date": "2013-03-19",
-          "duration_ms": 299413,
-          "isrc": "ITI029600172",
-          "spotify_url": "https://open.spotify.com/track/0I0BaWFU6pA2LlbVaWadyB",
+          "album": "Ultimate Peggy Lee",
+          "album_id": "1bXDfEwCLg5gl3M1orv1WX",
+          "album_release_date": "2020-04-17",
+          "duration_ms": 186693,
+          "isrc": "USMC15384433",
+          "spotify_url": "https://open.spotify.com/track/09S0leNh2prmPrpG1gIjvb",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273020fe176132c11cc958741ef",
-            "https://i.scdn.co/image/ab67616d00001e02020fe176132c11cc958741ef",
-            "https://i.scdn.co/image/ab67616d00004851020fe176132c11cc958741ef"
+            "https://i.scdn.co/image/ab67616d0000b2732093ef0429b9cc5111986ff1",
+            "https://i.scdn.co/image/ab67616d00001e022093ef0429b9cc5111986ff1",
+            "https://i.scdn.co/image/ab67616d000048512093ef0429b9cc5111986ff1"
           ]
         },
         {
           "position": 2,
-          "spotify_id": "6GM4NfQs7uEPUnP9kQqLrC",
-          "title": "Giorno dopo giorno - Remastered",
+          "spotify_id": "2gNjmvuQiEd2z9SqyYi8HH",
+          "title": "Summertime",
           "artists": [
-            "Ice One"
+            "Ella Fitzgerald",
+            "Louis Armstrong"
           ],
           "artist_ids": [
-            "6Fa7NNjFGrHEEsUdvln23o"
+            "5V0MlUE1Bft0mbLlND7FJz",
+            "19eLuQmk9aCobbVDHc6eek"
           ],
-          "album": "B-boy maniaco (Remastered)",
-          "album_id": "6GDwC5wSQqd09Z9O9jMSAN",
-          "album_release_date": "2013-03-19",
-          "duration_ms": 268173,
-          "isrc": "ITI029600147",
-          "spotify_url": "https://open.spotify.com/track/6GM4NfQs7uEPUnP9kQqLrC",
+          "album": "Porgy And Bess",
+          "album_id": "1vvnTmmNWnGmqvVFjVIINf",
+          "album_release_date": "1958-01-01",
+          "duration_ms": 298133,
+          "isrc": "USMC10111963",
+          "spotify_url": "https://open.spotify.com/track/2gNjmvuQiEd2z9SqyYi8HH",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273020fe176132c11cc958741ef",
-            "https://i.scdn.co/image/ab67616d00001e02020fe176132c11cc958741ef",
-            "https://i.scdn.co/image/ab67616d00004851020fe176132c11cc958741ef"
+            "https://i.scdn.co/image/ab67616d0000b27311aafea0ad62648d4669626f",
+            "https://i.scdn.co/image/ab67616d00001e0211aafea0ad62648d4669626f",
+            "https://i.scdn.co/image/ab67616d0000485111aafea0ad62648d4669626f"
           ]
         },
         {
           "position": 3,
-          "spotify_id": "0ekMehNXQgeMJXfCPrlTTf",
-          "title": "Quelli che benpensano (feat. Riccardo Sinigallia)",
+          "spotify_id": "1QGczzqaY54ka6sCJCu0iV",
+          "title": "My Love And I",
           "artists": [
-            "Frankie hi-nrg mc",
-            "Riccardo Sinigallia"
+            "Charlie Haden Quartet West",
+            "Cassandra Wilson"
           ],
           "artist_ids": [
-            "15tvxTXbemwnKQq1aRoPpI",
-            "43wEeBstQu4lBC5V6oRdNG"
+            "6L3KaF3e78eNlK29DkBPMT",
+            "6TZ5t4kclsmGWHqb3mGyha"
           ],
-          "album": "La Morte Dei Miracoli & Diff. Coupling",
-          "album_id": "1iMtC9ZMR2zqC74aNP510k",
-          "album_release_date": "1998-05-12",
-          "duration_ms": 249506,
-          "isrc": "ITB009700230",
-          "spotify_url": "https://open.spotify.com/track/0ekMehNXQgeMJXfCPrlTTf",
+          "album": "Sophisticated Ladies",
+          "album_id": "7iWMh1jANsKp5ghlMMfht5",
+          "album_release_date": "2010-01-01",
+          "duration_ms": 254480,
+          "isrc": "GBUM71027087",
+          "spotify_url": "https://open.spotify.com/track/1QGczzqaY54ka6sCJCu0iV",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b2739407e43722be1fb06baf1c5a",
-            "https://i.scdn.co/image/ab67616d00001e029407e43722be1fb06baf1c5a",
-            "https://i.scdn.co/image/ab67616d000048519407e43722be1fb06baf1c5a"
+            "https://i.scdn.co/image/ab67616d0000b2734cb50adbc3845e6b44e38b30",
+            "https://i.scdn.co/image/ab67616d00001e024cb50adbc3845e6b44e38b30",
+            "https://i.scdn.co/image/ab67616d000048514cb50adbc3845e6b44e38b30"
           ]
         },
         {
           "position": 4,
-          "spotify_id": "134Ntz0aFWx3ddGBNV09Ks",
-          "title": "Solo Hardcore",
+          "spotify_id": "3YxOrLLaozvW3mMxzFz0tg",
+          "title": "How Sweet It Is To Be In Love",
           "artists": [
-            "Colle Der Fomento"
+            "Johnny Hartman"
           ],
           "artist_ids": [
-            "7582dstv99hhZhryUNCn3u"
+            "7qVvIFc9DktkAc0HKzRhNo"
           ],
-          "album": "Odio Pieno",
-          "album_id": "4OzxfmcyUrMc5SXxbcaV65",
-          "album_release_date": "1997",
-          "duration_ms": 194786,
-          "isrc": "ITI029600197",
-          "spotify_url": "https://open.spotify.com/track/134Ntz0aFWx3ddGBNV09Ks",
+          "album": "I Just Dropped By To Say Hello",
+          "album_id": "0lGkDnvzRpaCFsjQ8kX20F",
+          "album_release_date": "1963",
+          "duration_ms": 139800,
+          "isrc": "USMC16452820",
+          "spotify_url": "https://open.spotify.com/track/3YxOrLLaozvW3mMxzFz0tg",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b2731d6d6fda083d6f8628c801d2",
-            "https://i.scdn.co/image/ab67616d00001e021d6d6fda083d6f8628c801d2",
-            "https://i.scdn.co/image/ab67616d000048511d6d6fda083d6f8628c801d2"
+            "https://i.scdn.co/image/ab67616d0000b273738b275248737502f8f4b1d2",
+            "https://i.scdn.co/image/ab67616d00001e02738b275248737502f8f4b1d2",
+            "https://i.scdn.co/image/ab67616d00004851738b275248737502f8f4b1d2"
           ]
         },
         {
           "position": 5,
-          "spotify_id": "4Brnuh4tUX3Odk3rYAH3aC",
-          "title": "Scienza Doppia H",
+          "spotify_id": "4kNRPhmAWbZVKU5uyxYRqn",
+          "title": "Ogni notte così",
           "artists": [
-            "Colle Der Fomento"
+            "Fred Buscaglione"
           ],
           "artist_ids": [
-            "7582dstv99hhZhryUNCn3u"
+            "2OZgYaqlFRoRyycKkIvkSa"
           ],
-          "album": "Scienza Doppia H",
-          "album_id": "3u4WgJNCy0yd3nToIOpCjo",
-          "album_release_date": "1998",
-          "duration_ms": 339959,
-          "isrc": "ITI029800027",
-          "spotify_url": "https://open.spotify.com/track/4Brnuh4tUX3Odk3rYAH3aC",
+          "album": "L'Italiano In Blues",
+          "album_id": "2iBsrhldOSeae44sFQcWYl",
+          "album_release_date": "2000-10-06",
+          "duration_ms": 197640,
+          "isrc": "ITD015802871",
+          "spotify_url": "https://open.spotify.com/track/4kNRPhmAWbZVKU5uyxYRqn",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273dd31adacb9dbc121b3b4fe33",
-            "https://i.scdn.co/image/ab67616d00001e02dd31adacb9dbc121b3b4fe33",
-            "https://i.scdn.co/image/ab67616d00004851dd31adacb9dbc121b3b4fe33"
+            "https://i.scdn.co/image/ab67616d0000b273b95aa8cb66aedc92489b2bd3",
+            "https://i.scdn.co/image/ab67616d00001e02b95aa8cb66aedc92489b2bd3",
+            "https://i.scdn.co/image/ab67616d00004851b95aa8cb66aedc92489b2bd3"
           ]
         },
         {
           "position": 6,
-          "spotify_id": "67ji7LkdMAbEMMEg0Peh9B",
-          "title": "Va tutto bene",
+          "spotify_id": "01hJnhpAmjzg85Etnz2ECH",
+          "title": "Body and Soul",
           "artists": [
-            "Assalti Frontali"
+            "Tony Bennett",
+            "Amy Winehouse"
           ],
           "artist_ids": [
-            "56PAFc5EkAWofBQfKUNpvb"
+            "2lolQgalUvZDfp5vvVtTYV",
+            "6Q192DXotxtaysaqNPy5yR"
           ],
-          "album": "Banditi",
-          "album_id": "3lyAVOFkeeZJr9HfwT1heT",
-          "album_release_date": "2016-09-30",
-          "duration_ms": 202613,
-          "isrc": "ITB009900125",
-          "spotify_url": "https://open.spotify.com/track/67ji7LkdMAbEMMEg0Peh9B",
+          "album": "Duets II",
+          "album_id": "5ktAYFq8wJ1hcWHaxl6AQf",
+          "album_release_date": "2011-09-20",
+          "duration_ms": 200586,
+          "isrc": "USSM11104355",
+          "spotify_url": "https://open.spotify.com/track/01hJnhpAmjzg85Etnz2ECH",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b2730dc5e9fa47d54020b62d02e1",
-            "https://i.scdn.co/image/ab67616d00001e020dc5e9fa47d54020b62d02e1",
-            "https://i.scdn.co/image/ab67616d000048510dc5e9fa47d54020b62d02e1"
+            "https://i.scdn.co/image/ab67616d0000b273796c0744b04db30174704d24",
+            "https://i.scdn.co/image/ab67616d00001e02796c0744b04db30174704d24",
+            "https://i.scdn.co/image/ab67616d00004851796c0744b04db30174704d24"
           ]
         },
         {
           "position": 7,
-          "spotify_id": "28b1fureP8KTnJi0fP0XaD",
-          "title": "Tutto qua (feat. Francesco Paura, Danno & Dj Argento)",
+          "spotify_id": "5Z7bkW3dsu8jLdv3dEGxly",
+          "title": "Nice 'n' Easy - Remastered 1999",
           "artists": [
-            "Ice One",
-            "Don Diegoh",
-            "Francesco Paura",
-            "Danno",
-            "DJ Argento"
+            "Frank Sinatra"
           ],
           "artist_ids": [
-            "6Fa7NNjFGrHEEsUdvln23o",
-            "4EUJtRvapSIJrhtLlsrcIh",
-            "7q612S2UTvOrzrXByoDeJE",
-            "6KlsX5XebNQOfcSSQ45lqN",
-            "0OEc9ieH76E5YKyWs3rS4w"
+            "1Mxqyy3pSjf8kZZL4QVxS0"
           ],
-          "album": "Latte & Sangue",
-          "album_id": "7x51eyZeYNhFimi6nfoirn",
-          "album_release_date": "2015-10-09",
-          "duration_ms": 254855,
-          "isrc": "ITI021500412",
-          "spotify_url": "https://open.spotify.com/track/28b1fureP8KTnJi0fP0XaD",
+          "album": "Nice 'n' Easy (Remastered / Expanded Edition)",
+          "album_id": "2Xp6c8OMMolIoix6KLyun2",
+          "album_release_date": "1960-07",
+          "duration_ms": 165760,
+          "isrc": "USCA29900868",
+          "spotify_url": "https://open.spotify.com/track/5Z7bkW3dsu8jLdv3dEGxly",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273b964bc45d512ec984f95f8d2",
-            "https://i.scdn.co/image/ab67616d00001e02b964bc45d512ec984f95f8d2",
-            "https://i.scdn.co/image/ab67616d00004851b964bc45d512ec984f95f8d2"
+            "https://i.scdn.co/image/ab67616d0000b2735084cb3fdc277a00c5ae18b6",
+            "https://i.scdn.co/image/ab67616d00001e025084cb3fdc277a00c5ae18b6",
+            "https://i.scdn.co/image/ab67616d000048515084cb3fdc277a00c5ae18b6"
           ]
         },
         {
           "position": 8,
-          "spotify_id": "5sQHBnkfUdm3z4dieHsqtD",
-          "title": "TOM WAITS",
+          "spotify_id": "60r0SYbs8UyEhjARjkGfFw",
+          "title": "Ed io tra di voi - Et moi dans mon coin / Italian Version 2",
           "artists": [
-            "Danno",
-            "Dj Craim",
-            "Ice One"
+            "Charles Aznavour"
           ],
           "artist_ids": [
-            "1p3PtfvP25EJoUawmfPvUQ",
-            "0ermTOwdFG35lQiVjsWNEZ",
-            "6Fa7NNjFGrHEEsUdvln23o"
+            "2hgP9Ap2tc10R5jrQaEpMT"
           ],
-          "album": "AKA DANNO",
-          "album_id": "5OTsBlCszJKIDpvQnNvCkb",
-          "album_release_date": "2026-02-06",
-          "duration_ms": 231076,
-          "isrc": "US39N2559031",
-          "spotify_url": "https://open.spotify.com/track/5sQHBnkfUdm3z4dieHsqtD",
+          "album": "... e fu subito Aznavour",
+          "album_id": "1fhoQkjiST80V8Kq2JpeU0",
+          "album_release_date": "1970-01-01",
+          "duration_ms": 216093,
+          "isrc": "FRUM71800355",
+          "spotify_url": "https://open.spotify.com/track/60r0SYbs8UyEhjARjkGfFw",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b2733c71fe0dc07f1b6ab1b0ef91",
-            "https://i.scdn.co/image/ab67616d00001e023c71fe0dc07f1b6ab1b0ef91",
-            "https://i.scdn.co/image/ab67616d000048513c71fe0dc07f1b6ab1b0ef91"
+            "https://i.scdn.co/image/ab67616d0000b273d195c266dbf2f6bb8fcfe238",
+            "https://i.scdn.co/image/ab67616d00001e02d195c266dbf2f6bb8fcfe238",
+            "https://i.scdn.co/image/ab67616d00004851d195c266dbf2f6bb8fcfe238"
           ]
         },
         {
           "position": 9,
-          "spotify_id": "0kUIDbs13DhRat52hnZTgb",
-          "title": "Se non sai chi sono",
+          "spotify_id": "6Rvz1jM5eUqzNs2Pi8RMTG",
+          "title": "I'm a Fool to Want You",
           "artists": [
-            "CAL-ICE",
-            "Cal",
-            "Ice One"
+            "Billie Holiday"
           ],
           "artist_ids": [
-            "1Owdb03tuSeFm0G4bi99dg",
-            "64XqzU2J271h55UDZLuvgC",
-            "6Fa7NNjFGrHEEsUdvln23o"
+            "1YzCsTRb22dQkh9lghPIrp"
           ],
-          "album": "Iniezione musicale",
-          "album_id": "1Z6Twsu4IG5Oo3kEZad3hl",
-          "album_release_date": "2018-09-11",
-          "duration_ms": 153667,
-          "isrc": "ITI021800577",
-          "spotify_url": "https://open.spotify.com/track/0kUIDbs13DhRat52hnZTgb",
+          "album": "Lady In Satin",
+          "album_id": "4LrLP7DM1KBj8r2Sc098JA",
+          "album_release_date": "1958-06",
+          "duration_ms": 205051,
+          "isrc": "USSM15800227",
+          "spotify_url": "https://open.spotify.com/track/6Rvz1jM5eUqzNs2Pi8RMTG",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273d44f686813397c279e269187",
-            "https://i.scdn.co/image/ab67616d00001e02d44f686813397c279e269187",
-            "https://i.scdn.co/image/ab67616d00004851d44f686813397c279e269187"
+            "https://i.scdn.co/image/ab67616d0000b2736b917d120363bb90f578cf02",
+            "https://i.scdn.co/image/ab67616d00001e026b917d120363bb90f578cf02",
+            "https://i.scdn.co/image/ab67616d000048516b917d120363bb90f578cf02"
           ]
         },
         {
           "position": 10,
-          "spotify_id": "7eCmjvZdRkstCbUJnw6eLf",
-          "title": "Minestrone alla segatura",
+          "spotify_id": "4gFlHAye7To29Fs4UszQUH",
+          "title": "I Get Along Without You Very Well (Except Sometimes) - Vocal Version",
           "artists": [
-            "Ice One"
+            "Chet Baker"
           ],
           "artist_ids": [
-            "6Fa7NNjFGrHEEsUdvln23o"
+            "3rxeQlsv0Sc2nyYaZ5W71T"
           ],
-          "album": "Instrumental Funky Grooves (IRMA Records presents)",
-          "album_id": "2E2R1rxaEOzjuZ4lGicAUI",
-          "album_release_date": "2022-07-12",
-          "duration_ms": 124893,
-          "isrc": "ITI021900476",
-          "spotify_url": "https://open.spotify.com/track/7eCmjvZdRkstCbUJnw6eLf",
+          "album": "Chet Baker Sings",
+          "album_id": "5JJ779nrbHx0KB2lBrMMa4",
+          "album_release_date": "1956",
+          "duration_ms": 179640,
+          "isrc": "USBN28900074",
+          "spotify_url": "https://open.spotify.com/track/4gFlHAye7To29Fs4UszQUH",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b2738f880827ab8c2573d120fe6a",
-            "https://i.scdn.co/image/ab67616d00001e028f880827ab8c2573d120fe6a",
-            "https://i.scdn.co/image/ab67616d000048518f880827ab8c2573d120fe6a"
+            "https://i.scdn.co/image/ab67616d0000b273f12f8e33e377ba119ecbd26b",
+            "https://i.scdn.co/image/ab67616d00001e02f12f8e33e377ba119ecbd26b",
+            "https://i.scdn.co/image/ab67616d00004851f12f8e33e377ba119ecbd26b"
           ]
         },
         {
           "position": 11,
-          "spotify_id": "7E8kT1apmeZiQe8JmUysWa",
-          "title": "B-boy maniaco - Remastered",
+          "spotify_id": "64zy7xQIn7eVFfMCLFeftv",
+          "title": "Pirate Jenny - Live At Carnegie Hall, New York, 1964",
           "artists": [
-            "Ice One"
+            "Nina Simone"
           ],
           "artist_ids": [
-            "6Fa7NNjFGrHEEsUdvln23o"
+            "7G1GBhoKtEPnP86X2PvEYO"
           ],
-          "album": "B-boy maniaco (Remastered)",
-          "album_id": "6GDwC5wSQqd09Z9O9jMSAN",
-          "album_release_date": "2013-03-19",
-          "duration_ms": 44586,
-          "isrc": "ITI029600163",
-          "spotify_url": "https://open.spotify.com/track/7E8kT1apmeZiQe8JmUysWa",
+          "album": "Nina Simone's Finest Hour",
+          "album_id": "3JAvTRvpUCuebxT0AznBV1",
+          "album_release_date": "2000-06-27",
+          "duration_ms": 401600,
+          "isrc": "USPR36400089",
+          "spotify_url": "https://open.spotify.com/track/64zy7xQIn7eVFfMCLFeftv",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273020fe176132c11cc958741ef",
-            "https://i.scdn.co/image/ab67616d00001e02020fe176132c11cc958741ef",
-            "https://i.scdn.co/image/ab67616d00004851020fe176132c11cc958741ef"
+            "https://i.scdn.co/image/ab67616d0000b273de4d580b95bfb476518fbeb1",
+            "https://i.scdn.co/image/ab67616d00001e02de4d580b95bfb476518fbeb1",
+            "https://i.scdn.co/image/ab67616d00004851de4d580b95bfb476518fbeb1"
           ]
         },
         {
           "position": 12,
-          "spotify_id": "3RoqLs6Yg8BZmPQY5V3RhQ",
-          "title": "Il cielo su Roma",
+          "spotify_id": "1VJ82z9vp7hvBzthdGWtNa",
+          "title": "Bang Bang",
           "artists": [
-            "Colle Der Fomento"
+            "Nancy Sinatra"
           ],
           "artist_ids": [
-            "7582dstv99hhZhryUNCn3u"
+            "3IZrrNonYELubLPJmqOci2"
           ],
-          "album": "Scienza Doppia H",
-          "album_id": "3u4WgJNCy0yd3nToIOpCjo",
-          "album_release_date": "1998",
-          "duration_ms": 288066,
-          "isrc": "ITI029800025",
-          "spotify_url": "https://open.spotify.com/track/3RoqLs6Yg8BZmPQY5V3RhQ",
+          "album": "Start Walkin' 1965-1976",
+          "album_id": "1J3CtRxcG9Tkuw2xQ59NEk",
+          "album_release_date": "2021-02-05",
+          "duration_ms": 161386,
+          "isrc": "USASE0500026",
+          "spotify_url": "https://open.spotify.com/track/1VJ82z9vp7hvBzthdGWtNa",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273dd31adacb9dbc121b3b4fe33",
-            "https://i.scdn.co/image/ab67616d00001e02dd31adacb9dbc121b3b4fe33",
-            "https://i.scdn.co/image/ab67616d00004851dd31adacb9dbc121b3b4fe33"
+            "https://i.scdn.co/image/ab67616d0000b273adb57932715c7824dc4df04e",
+            "https://i.scdn.co/image/ab67616d00001e02adb57932715c7824dc4df04e",
+            "https://i.scdn.co/image/ab67616d00004851adb57932715c7824dc4df04e"
           ]
         },
         {
           "position": 13,
-          "spotify_id": "184ofEQWPKBPyci7jEVycd",
-          "title": "Shamballà",
+          "spotify_id": "020cXC2eXoRsmHhQLh8Sfy",
+          "title": "Don't Know Why (Live At The Empire State Building)",
           "artists": [
-            "Ice One",
-            "Lo"
+            "Norah Jones"
           ],
           "artist_ids": [
-            "6Fa7NNjFGrHEEsUdvln23o",
-            "38TwHdomYGNd7B3HaTy6ky"
+            "2Kx7MNY7cI1ENniW7vT30N"
           ],
-          "album": "Epicentro Romano, Vol.3",
-          "album_id": "2aLF4dWWkk3XQpp7T78O0g",
-          "album_release_date": "2006-12-14",
-          "duration_ms": 236546,
-          "isrc": "ITJ790600220",
-          "spotify_url": "https://open.spotify.com/track/184ofEQWPKBPyci7jEVycd",
+          "album": "Don't Know Why (Live At The Empire State Building)",
+          "album_id": "6eHVESVcV2hpIV4CmKuiyV",
+          "album_release_date": "2022-04-22",
+          "duration_ms": 252969,
+          "isrc": "USUV72201490",
+          "spotify_url": "https://open.spotify.com/track/020cXC2eXoRsmHhQLh8Sfy",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b2738e3134fecd8c346cddb25499",
-            "https://i.scdn.co/image/ab67616d00001e028e3134fecd8c346cddb25499",
-            "https://i.scdn.co/image/ab67616d000048518e3134fecd8c346cddb25499"
+            "https://i.scdn.co/image/ab6742d3000053b78e13139df303b3bc02b50a2a",
+            "https://i.scdn.co/image/ab6742d3000053b78e13139df303b3bc02b50a2a",
+            "https://i.scdn.co/image/ab6742d3000052b78e13139df303b3bc02b50a2a"
           ]
         },
         {
           "position": 14,
-          "spotify_id": "01mhmE87WUuWGKCDdCgjQk",
-          "title": "Positive Vibes",
+          "spotify_id": "1aatmBgzCUwTFhJdYfpuRi",
+          "title": "Sotto Le Stelle Del Jazz",
           "artists": [
-            "DJ Sensei"
+            "Paolo Conte"
           ],
           "artist_ids": [
-            "0NtxURdVRMoM2Gl2c9bJvp"
+            "7bAIYB0KGbYXlGbIjyFAcI"
           ],
-          "album": "Crescendo: the Dark Side of Funk",
-          "album_id": "4f15iqgRzgy5PpZhcgAB8U",
-          "album_release_date": "2010-11-10",
-          "duration_ms": 146000,
-          "isrc": "ITI029800361",
-          "spotify_url": "https://open.spotify.com/track/01mhmE87WUuWGKCDdCgjQk",
+          "album": "The Platinum Collection",
+          "album_id": "1sRrtH1UVQNfGjAgqXKE5F",
+          "album_release_date": "2014-01-01",
+          "duration_ms": 213986,
+          "isrc": "ITR019600021",
+          "spotify_url": "https://open.spotify.com/track/1aatmBgzCUwTFhJdYfpuRi",
           "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273c17044f0d06f83775df8055d",
-            "https://i.scdn.co/image/ab67616d00001e02c17044f0d06f83775df8055d",
-            "https://i.scdn.co/image/ab67616d00004851c17044f0d06f83775df8055d"
-          ]
-        },
-        {
-          "position": 15,
-          "spotify_id": "6qTKxKvjVRuKZZaJ2CJOtI",
-          "title": "Power to the People",
-          "artists": [
-            "Power MC's"
-          ],
-          "artist_ids": [
-            "26fq7ZrlXtoG4IUDI8KEAC"
-          ],
-          "album": "Power to the People",
-          "album_id": "25PG7TR18mnIwnRIK1RgTv",
-          "album_release_date": "2018-02-02",
-          "duration_ms": 266008,
-          "isrc": "ITA899200047",
-          "spotify_url": "https://open.spotify.com/track/6qTKxKvjVRuKZZaJ2CJOtI",
-          "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273459f6fff3e72b9ecb39415b1",
-            "https://i.scdn.co/image/ab67616d00001e02459f6fff3e72b9ecb39415b1",
-            "https://i.scdn.co/image/ab67616d00004851459f6fff3e72b9ecb39415b1"
-          ]
-        },
-        {
-          "position": 16,
-          "spotify_id": "1cD4Xo6h4SuDLt5SIFWKuQ",
-          "title": "Io sono quello che suono - Remastered",
-          "artists": [
-            "Ice One"
-          ],
-          "artist_ids": [
-            "6Fa7NNjFGrHEEsUdvln23o"
-          ],
-          "album": "B-boy maniaco (Remastered)",
-          "album_id": "6GDwC5wSQqd09Z9O9jMSAN",
-          "album_release_date": "2013-03-19",
-          "duration_ms": 305400,
-          "isrc": "ITI029600166",
-          "spotify_url": "https://open.spotify.com/track/1cD4Xo6h4SuDLt5SIFWKuQ",
-          "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b273020fe176132c11cc958741ef",
-            "https://i.scdn.co/image/ab67616d00001e02020fe176132c11cc958741ef",
-            "https://i.scdn.co/image/ab67616d00004851020fe176132c11cc958741ef"
-          ]
-        },
-        {
-          "position": 17,
-          "spotify_id": "4dTStKxAU1KLRhDfshXjyX",
-          "title": "Ciao Ciao",
-          "artists": [
-            "Colle Der Fomento",
-            "Piotta",
-            "Kaos"
-          ],
-          "artist_ids": [
-            "7582dstv99hhZhryUNCn3u",
-            "1BOlQSV8XJgH0adrCt1wUx",
-            "0eQhM2KCPj2YtYQVJ3Vw1r"
-          ],
-          "album": "Odio Pieno",
-          "album_id": "4OzxfmcyUrMc5SXxbcaV65",
-          "album_release_date": "1997",
-          "duration_ms": 355546,
-          "isrc": "ITI029600204",
-          "spotify_url": "https://open.spotify.com/track/4dTStKxAU1KLRhDfshXjyX",
-          "album_images_urls": [
-            "https://i.scdn.co/image/ab67616d0000b2731d6d6fda083d6f8628c801d2",
-            "https://i.scdn.co/image/ab67616d00001e021d6d6fda083d6f8628c801d2",
-            "https://i.scdn.co/image/ab67616d000048511d6d6fda083d6f8628c801d2"
+            "https://i.scdn.co/image/ab67616d0000b273768c6100d15472f524c61916",
+            "https://i.scdn.co/image/ab67616d00001e02768c6100d15472f524c61916",
+            "https://i.scdn.co/image/ab67616d00004851768c6100d15472f524c61916"
           ]
         }
       ],
       "genres": [
-        "hip hop",
-        "pop-rap",
-        "alternative pop",
-        "beautiful music",
-        "bebop",
-        "composer"
+        "jazz",
+        "vocal jazz",
+        "pop",
+        "big band",
+        "blues",
+        "traditional pop"
       ]
     },
     {
@@ -72574,7 +72492,7 @@
     }
   ],
   "total_playlists": 237,
-  "updated_at": "2026-12-21T13:25:45+00:00",
+  "updated_at": "2026-12-21T15:10:56+00:00",
   "artists_meta": {
     "korn": {
       "name": "Korn",
@@ -108107,6 +108025,573 @@
         "abstract hip hop"
       ],
       "musicbrainz_url": "https://musicbrainz.org/artist/437419ca-137a-4a29-a4a7-179449c12e9b"
+    },
+    "peggy lee": {
+      "name": "Peggy Lee",
+      "mbid": "5a2463af-eef0-4a22-bc8f-5865fbe9c78e",
+      "type": "Person",
+      "country": "US",
+      "begin": "1920-05-26",
+      "end": "2002-01-21",
+      "ended": true,
+      "disambiguation": "jazz vocalist",
+      "genres": [
+        "jazz",
+        "vocal jazz",
+        "pop",
+        "big band",
+        "traditional pop",
+        "standards"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/5a2463af-eef0-4a22-bc8f-5865fbe9c78e"
+    },
+    "charlie haden quartet west": {
+      "name": "Charlie Haden Quartet West",
+      "mbid": "a2232822-9a09-401b-aad6-cc6ce54bfcb3",
+      "type": "Group",
+      "country": "US",
+      "begin": "",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [
+        "jazz"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/a2232822-9a09-401b-aad6-cc6ce54bfcb3"
+    },
+    "cassandra wilson": {
+      "name": "Cassandra Wilson",
+      "mbid": "eb6595d3-e559-4bcc-a516-843bfdba82e9",
+      "type": "Person",
+      "country": "US",
+      "begin": "1955-12-04",
+      "end": "2026-09-01",
+      "ended": true,
+      "disambiguation": "",
+      "genres": [
+        "jazz",
+        "vocal jazz",
+        "contemporary jazz",
+        "jazz and blues"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/eb6595d3-e559-4bcc-a516-843bfdba82e9"
+    },
+    "johnny hartman": {
+      "name": "Johnny Hartman",
+      "genres": [],
+      "not_found": true
+    },
+    "tony bennett": {
+      "name": "Tony Bennett",
+      "mbid": "8be0594f-8c13-46bb-ab06-f93ffba5c776",
+      "type": "Person",
+      "country": "US",
+      "begin": "1926-08-03",
+      "end": "2023-07-21",
+      "ended": true,
+      "disambiguation": "US jazz/standards vocalist",
+      "genres": [
+        "jazz",
+        "vocal jazz",
+        "traditional pop",
+        "easy listening",
+        "big band",
+        "pop"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/8be0594f-8c13-46bb-ab06-f93ffba5c776"
+    },
+    "charles aznavour": {
+      "name": "Charles Aznavour",
+      "genres": [],
+      "not_found": true
+    },
+    "chet baker": {
+      "name": "Chet Baker",
+      "mbid": "1ba1d493-7114-45e2-b163-a36d49a0c065",
+      "type": "Person",
+      "country": "US",
+      "begin": "1929-12-23",
+      "end": "1988-05-13",
+      "ended": true,
+      "disambiguation": "American jazz trumpeter and vocalist",
+      "genres": [
+        "jazz",
+        "american",
+        "blues",
+        "vocal jazz",
+        "cool jazz",
+        "west coast jazz"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/1ba1d493-7114-45e2-b163-a36d49a0c065"
+    },
+    "eleni karaindrou": {
+      "name": "Eleni Karaindrou",
+      "genres": [],
+      "not_found": true
+    },
+    "iraklis vavatsikas": {
+      "name": "Iraklis Vavatsikas",
+      "genres": [],
+      "not_found": true
+    },
+    "string orchestra la camerata": {
+      "name": "String Orchestra La Camerata",
+      "genres": [],
+      "not_found": true
+    },
+    "sergiu nastasa": {
+      "name": "Sergiu Nastasa",
+      "genres": [],
+      "not_found": true
+    },
+    "renato ripo": {
+      "name": "Renato Ripo",
+      "mbid": "c1fe0d65-74ce-42b5-b7d9-6d9633f92513",
+      "type": "Person",
+      "country": "",
+      "begin": "",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/c1fe0d65-74ce-42b5-b7d9-6d9633f92513"
+    },
+    "vangelis christopoulos": {
+      "name": "Vangelis Christopoulos",
+      "genres": [],
+      "not_found": true
+    },
+    "nikos guinos": {
+      "name": "Nikos Guinos",
+      "genres": [],
+      "not_found": true
+    },
+    "vangelis skouras": {
+      "name": "Vangelis Skouras",
+      "genres": [],
+      "not_found": true
+    },
+    "aris dimitriadis": {
+      "name": "Aris Dimitriadis",
+      "genres": [],
+      "not_found": true
+    },
+    "spyros kazianis": {
+      "name": "Spyros Kazianis",
+      "genres": [],
+      "not_found": true
+    },
+    "mautos halkias": {
+      "name": "Mautos Halkias",
+      "genres": [],
+      "not_found": true
+    },
+    "fabrizio bentivoglio": {
+      "name": "Fabrizio Bentivoglio",
+      "genres": [],
+      "not_found": true
+    },
+    "sandaru sathsara": {
+      "name": "Sandaru Sathsara",
+      "genres": [],
+      "not_found": true
+    },
+    "postmodern jukebox": {
+      "name": "Postmodern Jukebox",
+      "mbid": "5f5d68dd-285a-4f06-9099-84eb3f85c65f",
+      "type": "Group",
+      "country": "US",
+      "begin": "2012",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [
+        "swing",
+        "jazz",
+        "electronic",
+        "pop",
+        "american",
+        "blues"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/5f5d68dd-285a-4f06-9099-84eb3f85c65f"
+    },
+    "von smith": {
+      "name": "Von Smith",
+      "genres": [],
+      "not_found": true
+    },
+    "nina hagen": {
+      "name": "Nina Hagen",
+      "mbid": "e4d32f51-bc57-42a4-8165-b80f7a86496d",
+      "type": "Person",
+      "country": "DE",
+      "begin": "1955-03-11",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [
+        "german",
+        "punk",
+        "punk rock",
+        "post-punk",
+        "neue deutsche welle",
+        "new wave"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/e4d32f51-bc57-42a4-8165-b80f7a86496d"
+    },
+    "spliff": {
+      "name": "Spliff",
+      "mbid": "dbec3b6d-a3f6-410b-9fc5-5cf62008c598",
+      "type": "Group",
+      "country": "DE",
+      "begin": "1980",
+      "end": "1985",
+      "ended": true,
+      "disambiguation": "Neue Deutsche Welle",
+      "genres": [
+        "ndw",
+        "neue deutsche welle",
+        "german",
+        "deutschrock",
+        "pop",
+        "synth-pop"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/dbec3b6d-a3f6-410b-9fc5-5cf62008c598"
+    },
+    "our last night": {
+      "name": "Our Last Night",
+      "mbid": "5466b02a-4465-4e87-b372-584cd5f97bff",
+      "type": "Group",
+      "country": "US",
+      "begin": "2004",
+      "end": "",
+      "ended": false,
+      "disambiguation": "US | rock",
+      "genres": [
+        "metal",
+        "metalcore",
+        "post-hardcore",
+        "rock",
+        "emo",
+        "screamo"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/5466b02a-4465-4e87-b372-584cd5f97bff"
+    },
+    "rasputina": {
+      "name": "Rasputina",
+      "mbid": "2ee6f445-005e-40dd-8bb8-474849216a38",
+      "type": "Group",
+      "country": "US",
+      "begin": "1992",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [
+        "rock",
+        "cello rock",
+        "prog folk",
+        "progressive folk",
+        "cello",
+        "alternative rock"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/2ee6f445-005e-40dd-8bb8-474849216a38"
+    },
+    "twenty one two": {
+      "name": "Twenty One Two",
+      "mbid": "e1d442cc-f84b-4247-b83a-78448e0cacd9",
+      "type": "Group",
+      "country": "SE",
+      "begin": "2013",
+      "end": "",
+      "ended": false,
+      "disambiguation": "Swedish cover band",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/e1d442cc-f84b-4247-b83a-78448e0cacd9"
+    },
+    "leo": {
+      "name": "Léo Ferré",
+      "mbid": "15b1cbac-060a-4136-9e07-4622c52c0f60",
+      "type": "Person",
+      "country": "FR",
+      "begin": "1916-08-24",
+      "end": "1993-07-14",
+      "ended": true,
+      "disambiguation": "",
+      "genres": [
+        "chanson",
+        "french",
+        "chanson française",
+        "chanson à texte",
+        "european",
+        "france"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/15b1cbac-060a-4136-9e07-4622c52c0f60"
+    },
+    "adelmo e i suoi sorapis": {
+      "name": "Adelmo e i suoi Sorapis",
+      "mbid": "898f5d08-ae28-48fd-b93c-6f31733648c4",
+      "type": "Group",
+      "country": "IT",
+      "begin": "1989-12",
+      "end": "1993-12",
+      "ended": true,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/898f5d08-ae28-48fd-b93c-6f31733648c4"
+    },
+    "jovanotti": {
+      "name": "Jovanotti",
+      "mbid": "373b3663-ecc3-40c4-9241-838ae8ca34d0",
+      "type": "Person",
+      "country": "IT",
+      "begin": "1966-09-27",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [
+        "pop",
+        "rap",
+        "funk",
+        "rock",
+        "pop rap",
+        "hip hop"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/373b3663-ecc3-40c4-9241-838ae8ca34d0"
+    },
+    "renato zero": {
+      "name": "Renato Zero",
+      "mbid": "5d2e11a9-08cf-4f43-993a-be5dc908e5d6",
+      "type": "Person",
+      "country": "IT",
+      "begin": "1950-09-30",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [
+        "pop rock",
+        "italian"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/5d2e11a9-08cf-4f43-993a-be5dc908e5d6"
+    },
+    "the citizens of halloween": {
+      "name": "The Citizens of Halloween",
+      "mbid": "8013b88d-1008-4eb8-b899-b9443c83df62",
+      "type": "Group",
+      "country": "US",
+      "begin": "1993",
+      "end": "",
+      "ended": false,
+      "disambiguation": "fictional cast / choir from The Nightmare Before Christmas",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/8013b88d-1008-4eb8-b899-b9443c83df62"
+    },
+    "collettivo jambona": {
+      "name": "Collettivo Jambona",
+      "genres": [],
+      "not_found": true
+    },
+    "fabrizio cammarata": {
+      "name": "Fabrizio Cammarata",
+      "mbid": "67e79b3e-b998-430f-8ec0-c4def0cbf9ee",
+      "type": "Person",
+      "country": "IT",
+      "begin": "",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/67e79b3e-b998-430f-8ec0-c4def0cbf9ee"
+    },
+    "massimo silverio": {
+      "name": "Massimo Silverio",
+      "mbid": "451ecc17-2e6a-4116-93af-a07896c67d22",
+      "type": "",
+      "country": "",
+      "begin": "",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/451ecc17-2e6a-4116-93af-a07896c67d22"
+    },
+    "roberta gulisano": {
+      "name": "Roberta Gulisano",
+      "genres": [],
+      "not_found": true
+    },
+    "la fossa delle marianne": {
+      "name": "La Fossa delle Marianne",
+      "mbid": "8ab8e6b4-d0fb-46af-a4eb-f3762ae8082a",
+      "type": "Group",
+      "country": "Bologna",
+      "begin": "",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/8ab8e6b4-d0fb-46af-a4eb-f3762ae8082a"
+    },
+    "girless": {
+      "name": "Girless",
+      "mbid": "bee847a7-2aa2-44c1-a16a-d49147407433",
+      "type": "Person",
+      "country": "IT",
+      "begin": "",
+      "end": "",
+      "ended": false,
+      "disambiguation": "Tommaso Gavioli",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/bee847a7-2aa2-44c1-a16a-d49147407433"
+    },
+    "boetti": {
+      "name": "Boetti",
+      "genres": [],
+      "not_found": true
+    },
+    "têtes de bois": {
+      "name": "Têtes De Bois",
+      "genres": [],
+      "not_found": true
+    },
+    "andrea satta": {
+      "name": "Andrea Satta",
+      "mbid": "340e6a15-156b-4d34-9da2-80ea6e0a3b88",
+      "type": "Person",
+      "country": "IT",
+      "begin": "",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/340e6a15-156b-4d34-9da2-80ea6e0a3b88"
+    },
+    "tosca": {
+      "name": "Tosca",
+      "mbid": "3231d12a-c42d-4977-b2a4-a6e4d87978e1",
+      "type": "Group",
+      "country": "AT",
+      "begin": "1994",
+      "end": "",
+      "ended": false,
+      "disambiguation": "downtempo electro, Richard Dorfmeister & Rupert Huber",
+      "genres": [
+        "downtempo",
+        "chillout",
+        "electronic",
+        "electronica",
+        "ambient techno",
+        "trip hop"
+      ],
+      "musicbrainz_url": "https://musicbrainz.org/artist/3231d12a-c42d-4977-b2a4-a6e4d87978e1"
+    },
+    "petra magoni": {
+      "name": "Petra Magoni",
+      "genres": [],
+      "not_found": true
+    },
+    "claudia delli ficorelli": {
+      "name": "Claudia Delli Ficorelli",
+      "genres": [],
+      "not_found": true
+    },
+    "adriano viterbini": {
+      "name": "Adriano Viterbini",
+      "mbid": "c33d90bb-5f7b-416f-acf8-88af817fc173",
+      "type": "Person",
+      "country": "IT",
+      "begin": "1979-08-15",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/c33d90bb-5f7b-416f-acf8-88af817fc173"
+    },
+    "maurizio masi": {
+      "name": "Maurizio Masi",
+      "mbid": "dcb8c112-accc-4bca-861a-e6d01d615530",
+      "type": "Person",
+      "country": "",
+      "begin": "",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/dcb8c112-accc-4bca-861a-e6d01d615530"
+    },
+    "alessandro papotto": {
+      "name": "Alessandro Papotto",
+      "mbid": "b75bbafb-6533-4503-bfa0-44d452b16051",
+      "type": "Person",
+      "country": "",
+      "begin": "",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/b75bbafb-6533-4503-bfa0-44d452b16051"
+    },
+    "cassandra raffaele": {
+      "name": "Cassandra Raffaele",
+      "mbid": "acc18560-f24a-40c1-82d0-2f7bc0dc4320",
+      "type": "Person",
+      "country": "IT",
+      "begin": "1975-07-05",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/acc18560-f24a-40c1-82d0-2f7bc0dc4320"
+    },
+    "gregotechno": {
+      "name": "Gregotechno",
+      "mbid": "721c7e8c-0789-4856-b475-4399e4d2ad7e",
+      "type": "Group",
+      "country": "Catalunya",
+      "begin": "",
+      "end": "",
+      "ended": false,
+      "disambiguation": "Catalan Gregorian / techno band",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/721c7e8c-0789-4856-b475-4399e4d2ad7e"
+    },
+    "alejandro narés": {
+      "name": "Alejandro Narés",
+      "genres": [],
+      "not_found": true
+    },
+    "xavi arqué": {
+      "name": "Xavi Arqué",
+      "genres": [],
+      "not_found": true
+    },
+    "marc vilajuana": {
+      "name": "Marc Vilajuana",
+      "genres": [],
+      "not_found": true
+    },
+    "marco corrao": {
+      "name": "Marco Corrao",
+      "mbid": "9f481769-01fd-445e-acd4-2791454732d5",
+      "type": "Person",
+      "country": "Sicilia",
+      "begin": "1981",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/9f481769-01fd-445e-acd4-2791454732d5"
+    },
+    "luca carocci": {
+      "name": "Luca Carocci",
+      "mbid": "1bd1d0f9-26ac-4bdf-a4d4-575450af69e3",
+      "type": "Person",
+      "country": "IT",
+      "begin": "1974",
+      "end": "",
+      "ended": false,
+      "disambiguation": "",
+      "genres": [],
+      "musicbrainz_url": "https://musicbrainz.org/artist/1bd1d0f9-26ac-4bdf-a4d4-575450af69e3"
     }
   }
 }
